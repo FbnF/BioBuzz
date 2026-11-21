@@ -1,12 +1,17 @@
 package org.firstinspires.ftc.teamcode.NewTeleOp;
 
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.bylazar.configurables.annotations.Configurable;
+import com.pedropathing.geometry.BezierLine;
+import com.pedropathing.paths.PathChain;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.geometry.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -34,6 +39,32 @@ public class TeleOpMainBlue extends LinearOpMode {
     private Follower follower;
     private PDController alignController;
     private double speedFactor = 0.95;
+
+    private PathChain driveToShoot;
+
+    private Pose superPose;
+
+    private Pose endPose = new Pose(132.92, 93,Math.toRadians(90));
+
+    private Pose startPose = new Pose(132.92, 8, Math.toRadians(90));
+
+    private DcMotorEx rightEncoder;
+
+    private DcMotorEx leftEncoder;
+
+    private DcMotorEx lateralEncoder;
+
+    private boolean isFollowingPath = false;
+
+
+    public void buildPaths() {
+        follower.setPose(startPose);
+        driveToShoot = follower.pathBuilder()
+                .addPath(new BezierLine(startPose, endPose))
+                .setLinearHeadingInterpolation(startPose.getHeading(), endPose.getHeading())
+                .setGlobalDeceleration()
+                .build();
+    }
     
     public static boolean autoShooter = true;
     private boolean autoSpinArmed = true;
@@ -55,17 +86,21 @@ public class TeleOpMainBlue extends LinearOpMode {
     @Override
     public void runOpMode() {
         robot.init(hardwareMap);
-        vision.init(hardwareMap);
+        vision.init(hardwareMap, false);
         vision.reset();
         vision.setGoalTagIds(44, 43, 42, 38, 39, 40); // Blue 6 goal tag IDs (45 and 41 filtered out)
         shooter.setIsBlue(true);
         robot.launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(500, 3, 0, 4));
         follower = Constants.createFollower(hardwareMap);
-        follower.setStartingPose(new Pose(0,0,0));
+        follower.setStartingPose(startPose);
         follower.startTeleopDrive(true);
 
         logger.init(hardwareMap, follower::getPose);
         alignController = new PDController(ShooterConfig.ALIGN_KP, ShooterConfig.ALIGN_KD);
+        rightEncoder = hardwareMap.get(DcMotorEx.class, "rightFront");
+        leftEncoder = hardwareMap.get(DcMotorEx.class, "leftFront");
+        lateralEncoder = hardwareMap.get(DcMotorEx.class, "leftBack");
+
 
         waitForStart();
 
@@ -75,6 +110,7 @@ public class TeleOpMainBlue extends LinearOpMode {
 
             follower.update();
             vision.update();
+            superPose = LocalizationService.superPose(vision.returnLimelight(hardwareMap), follower, 0.15);
             leds.update();
             logger.record();
 
@@ -84,6 +120,15 @@ public class TeleOpMainBlue extends LinearOpMode {
             if (gamepad1.x) speedFactor = 0.70;
             if (gamepad1.y) speedFactor = 1.25;
 
+            //    DrivePowers powers = ManualDrive.fieldCentric(
+            //            -gamepad1.left_stick_y,
+            //            gamepad1.left_stick_x,
+            //            gamepad1.right_stick_x,
+            //            follower.pose().heading()
+            //    );
+            //    follower.manual(powers);
+
+            //weird change should be switched here Axial and lateral sticks.
             double axial = -gamepad1.left_stick_y * speedFactor;
             double lateral = -gamepad1.left_stick_x * speedFactor;
             double turn = -gamepad1.right_stick_x * speedFactor;
@@ -95,10 +140,13 @@ public class TeleOpMainBlue extends LinearOpMode {
             double tx = vision.getTx();
             double targetTx;
 
+
+
+
             if (tx < txMin || tx > txMax) {
                 targetTx = (txMin + txMax) / 2.0;
             } else {
-                targetTx = tx; // Already in window, set error to 0
+                targetTx = tx;
             }
 
             double txError = (targetTx - tx) - currentOffset;
@@ -118,7 +166,9 @@ public class TeleOpMainBlue extends LinearOpMode {
                 alignController.reset();
             }
 
-            follower.setTeleOpDrive(axial, lateral, turn, true);
+            if(!isFollowingPath){
+                follower.setTeleOpDrive(axial, lateral, turn, true);
+            }
 
             // Shooter modes (GP2)
             if (gamepad2.dpad_up && !prevG2DpadUp) autoShooter =!autoShooter;
@@ -141,6 +191,7 @@ public class TeleOpMainBlue extends LinearOpMode {
                 }
             } else {
                 // Manual presets removed as per new specs
+                vision.init(hardwareMap, false);
                 robot.launchMotor.setVelocity(1165.0);
             }
 
@@ -209,6 +260,26 @@ public class TeleOpMainBlue extends LinearOpMode {
                 if (!motorReady && !isLoaded) robot.feedServo.setPower(0);
             }
 
+            boolean g1RTPressed = gamepad1.right_trigger > 0.5;
+            if (gamepad1.rightTriggerWasPressed()) {
+                buildPaths();
+                follower.followPath(driveToShoot, true);
+                isFollowingPath = true;
+            }
+
+            //see if driver is drivn about
+            boolean driverOverride = Math.abs(axial) > 0.1 || Math.abs(lateral) > 0.1 || Math.abs(turn) > 0.1;
+
+            if (isFollowingPath) {
+                if (driverOverride || !follower.isBusy()) {
+                    isFollowingPath = false;
+                    follower.breakFollowing();
+                    follower.startTeleopDrive(true);
+                }
+            }
+
+            driverOverride = Math.abs(axial) > 0.1 || Math.abs(lateral) > 0.1 || Math.abs(turn) > 0.1;
+
             // Toggle frontServo position up (0.06) / down (0.38) with Gamepad 2 A button
             boolean aPressed = gamepad2.a;
             if (aPressed && !prevG2A) {
@@ -265,7 +336,10 @@ public class TeleOpMainBlue extends LinearOpMode {
             telemetry.addData("Ready", motorReady);
             telemetry.addData("Loaded", isLoaded);
             telemetry.addLine("------ Localization Service -------");
-            telemetry.addData("SuperPose", LocalizationService.superPose(vision.returnLimelight(hardwareMap), follower, 0.15));
+            telemetry.addData("Right Encoder", rightEncoder.getVelocity());
+            telemetry.addData("Left Encoder", leftEncoder.getVelocity());
+            telemetry.addData("Lateral Encoder", lateralEncoder.getVelocity());
+            telemetry.addData("SuperPose", superPose);
             telemetry.addData("Limelight Pipeline", vision.returnLimelight(hardwareMap).getLatestResult().getPipelineIndex());
             telemetry.update();
         }

@@ -32,7 +32,7 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 @Autonomous(name = "28P2", group = "Autonomous")
 public class LeavePark28P2 extends LinearOpMode {
 
-    private Follower follower;
+    private static Follower follower;
     private DcMotor intake;
     private DcMotorEx shooter;
     private CRServo feed;
@@ -63,15 +63,16 @@ public class LeavePark28P2 extends LinearOpMode {
     public static double parkPoseY = 93.4541;
     public static double parkPoseRotation = 290;
 
-    private final Pose startPose = new Pose(startPoseX, startPoseY, Math.toRadians(startPoseRotation));
-    private final Pose path1Control1 = new Pose(path1Control1X, path1Control1Y, Math.toRadians(path1Control1Rotation));
-    private final Pose shootPose = new Pose(shootPoseX, shootPoseY, Math.toRadians(shootPoseRotation));
-    private final Pose point2Control1 = new Pose(point2Control1X, point2Control1Y, Math.toRadians(point2Control1Rotation));
-    private final Pose parkPose = new Pose(parkPoseX, parkPoseY, Math.toRadians(parkPoseRotation));
+    private static final Pose startPose = new Pose(startPoseX, startPoseY, Math.toRadians(startPoseRotation));
+    private static final Pose path1Control1 = new Pose(path1Control1X, path1Control1Y, Math.toRadians(path1Control1Rotation));
+    private static final Pose shootPose = new Pose(shootPoseX, shootPoseY, Math.toRadians(shootPoseRotation));
+    private static final Pose point2Control1 = new Pose(point2Control1X, point2Control1Y, Math.toRadians(point2Control1Rotation));
+    private static final Pose parkPose = new Pose(parkPoseX, parkPoseY, Math.toRadians(parkPoseRotation));
 
-    private PathChain driveToShoot, driveToPark;
+    private static PathChain driveToShoot;
+    private static PathChain driveToPark;
 
-    public void buildPaths() {
+    public static void buildPaths() {
         driveToShoot = follower.pathBuilder()
                 .addPath(new BezierCurve(startPose, path1Control1, shootPose))
                 .setLinearHeadingInterpolation(startPose.getHeading(), shootPose.getHeading())

@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.NewTeleOp.Services.VisionService;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.configs.ShooterConfig;
 import org.firstinspires.ftc.teamcode.utils.PDController;
+import org.firstinspires.ftc.teamcode.BiobuzzAuto.LeavePark28P2;
 
 // Main Red TeleOp
 @Configurable
@@ -55,7 +56,7 @@ public class TeleOpMainRed extends LinearOpMode {
 
 
         robot.init(hardwareMap);
-        vision.init(hardwareMap);
+        vision.init(hardwareMap, true);
         vision.reset();
         vision.setGoalTagIds(32, 31, 30, 34, 35, 36); // Red 6 goal tag IDs (33 and 37 filtered out)
         shooter.setIsBlue(false);
@@ -101,6 +102,8 @@ public class TeleOpMainRed extends LinearOpMode {
 
             double txError = (targetTx - tx) - currentOffset;
 
+
+
             if (ShooterConfig.AUTO_ALIGN_ENABLED && gamepad1.left_bumper
                     && vision.isVisionEnabled() && vision.isCurrentlySeeing()) {
                 if (Math.abs(txError) <= ShooterConfig.ALIGN_ERR_DEADBAND_DEG) {
@@ -139,6 +142,7 @@ public class TeleOpMainRed extends LinearOpMode {
                 }
             } else {
                 // Manual presets removed as per new specs
+                vision.init(hardwareMap, true);
                 robot.launchMotor.setVelocity(1165.0);
             }
 

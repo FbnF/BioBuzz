@@ -136,7 +136,7 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
         rangeSensor = hardwareMap.get(DistanceSensor.class, HardwareConfig.RANGE_SENSOR);
 
         vision = VisionService.getInstance();
-        vision.init(hardwareMap);
+        vision.init(hardwareMap, false);
         vision.reset();
         vision.setVisionEnabled(true);
         vision.setGoalTagIds(38, 39, 40, 41);

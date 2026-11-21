@@ -56,10 +56,19 @@ public class VisionService {
     }
 
     public void init(HardwareMap hardwareMap) {
+        init(hardwareMap, false);
+    }
+
+    public void init(HardwareMap hardwareMap, boolean isRed) {
         limelight = hardwareMap.get(Limelight3A.class, "Limelight");
         limelight.setPollRateHz(100);
         limelight.start();
-        limelight.pipelineSwitch(2);
+        if(isRed){
+            limelight.pipelineSwitch(3);
+        }else{
+            limelight.pipelineSwitch(2);
+        }
+
     }
 
     public Limelight3A returnLimelight(HardwareMap hardwareMap){

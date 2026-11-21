@@ -34,7 +34,7 @@ public class LimelightTest extends LinearOpMode {
         follower.setStartingPose(new Pose(0, 0, 0));
         follower.startTeleopDrive(true);
 
-        vision.init(hardwareMap);
+        vision.init(hardwareMap, false);
         vision.reset();
         vision.setVisionEnabled(true);
         // Default to Blue 6 IDs (45 and 41 filtered out)

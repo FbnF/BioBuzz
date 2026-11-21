@@ -51,7 +51,7 @@ public class SystemsTest extends LinearOpMode {
         }
 
         robot.init(hardwareMap);
-        vision.init(hardwareMap);
+        vision.init(hardwareMap, false);
         vision.reset();
         vision.setVisionEnabled(true);
         // Blue alliance 8 IDs only
