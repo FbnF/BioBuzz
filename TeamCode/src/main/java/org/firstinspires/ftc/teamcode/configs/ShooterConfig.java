@@ -19,7 +19,7 @@ public final class ShooterConfig {
     public static boolean USE_FEED_TABLE = true;
 
     // Default powers for manual/auto modes
-    public static double FEED_DEFAULT = -0.9;
+    public static double FEED_DEFAULT = -1.0;
     public static double SIDE_POWER = -0.9;
     public static double SIDE_POWER_LONG = -0.2;
     public static double SIDE_DEFAULT = 1.0;
@@ -74,7 +74,7 @@ public final class ShooterConfig {
             0.5, 1.2, 0.5, -0.2, 1.2, 0.5, 1.2
     };
     public static double[] FEED_POWER_GROUP_A = new double[] {
-            -0.9, -0.9, -0.9, -0.9, -0.9, -0.9, -0.9
+            -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0
     };
     public static double[] SIDE_POWER_GROUP_A = new double[] {
             1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0
@@ -94,7 +94,7 @@ public final class ShooterConfig {
             0.5, 1.2, -0.2, 1.2, -0.2, 1.2, 1.2
     };
     public static double[] FEED_POWER_GROUP_B = new double[] {
-            -0.9, -0.9, -0.9, -0.9, -0.9, -0.9, -0.9
+            -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0
     };
     public static double[] SIDE_POWER_GROUP_B = new double[] {
             1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0
@@ -140,7 +140,7 @@ public final class ShooterConfig {
 
     // Front Servo Positional Torque Positions
     public static double FRONT_SERVO_INIT_POS = 0.06;
-    public static double FRONT_SERVO_FLOWER_POS = 0.35;
+    public static double FRONT_SERVO_FLOWER_POS = 0.60;
 
     // Intake Helper Powers
     public static double INTAKE_HELPER_INTAKE_POWER = -1.0;

@@ -89,7 +89,7 @@ public class LeavePark28P2 extends LinearOpMode {
         return sequential(
                 waitUntil(() -> Math.abs(shooter.getVelocity() - shooter_Vel) < ShooterConfig.TPS_TOL),
                 parallel(
-                        instant(() -> feed.setPower(-0.9)),
+                        instant(() -> feed.setPower(ShooterConfig.FEED_DEFAULT)),
                         instant(() -> blockServo.setPosition(0.38)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0))
