@@ -1,28 +1,27 @@
-# Implementation Plan - Create LimelightWaitStartRedP2 & LimelightWaitStartBlueP2 Autonomous OpModes
+# Implementation Plan - Update Flower128P1 Autonomous Routine & Poses
 
-Create two new autonomous OpModes under package `org.firstinspires.ftc.teamcode.BiobuzzAuto`:
-1. **`LimelightWaitStartRedP2`** (DS Name: `"LimelightWaitStartRedP2"`, tags `30, 31, 32, 33`)
-2. **`LimelightWaitStartBlueP2`** (DS Name: `"LimelightWaitStartBlueP2"`, tags `38, 39, 40, 41`)
-
-These routines are based on `WaitStart28P2`: they travel to the shooting position first (`path1Chain`), pre-spin the flywheel while traveling with `blockServo` blocked (`0.26`), wait until Limelight sees the alliance AprilTag, wait 3 seconds for settling, execute `combinedShootLogic()`, and then follow `path2Chain` to park.
+Update `Flower128P1.java` (`1F28P1`) with the 4-path visualizer snippet and refined multi-stage sequencing:
+1. **Start:** Initial shoot at `(54.8604, 8.6331, 90°)` (1165 TPS, no `intakeHelper`).
+2. **Path 1:** Travel to `(12.3154, 48.5356, 170°)` while lowering flower (`frontServo = FRONT_SERVO_FLOWER_POS`) and running intake, sideServo, intakeHelper, and flowerServo.
+3. **Path 2:** Move to intaking wait position at `(11.5227, 45.3661, 170°)`, execute an intaking wait (`waitMs(1500)`) while collecting from the flower.
+4. **Path 3:** Travel to shooting position 2 at `(33.5318, 129.3366, 290°)` while pre-spinning flywheel at 1175 TPS (+10 TPS).
+5. **Second Shoot:** Fire at `(33.5318, 129.3366, 290°)` (1175 TPS, no `intakeHelper`).
+6. **Path 4:** Travel to park at `(12.6384, 124.7476, 290°)`.
+7. **Code Style:** Zero comments.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Driver Station Names:** `"LimelightWaitStartRedP2"` and `"LimelightWaitStartBlueP2"`.
-> - **Travel-First Vision Logic:** Travels to `shootPose` first (`path1Chain`), pre-spinning flywheel and holding `blockServo` at `0.26`, then waits until `vision.isCurrentlySeeing()` (with alliance tags configured).
-> - **Settling Delay:** Waits 3 seconds (`waitMs(3000)`) after tag detection before shooting.
-> - **Code Style:** Clean Pedro 2 + Ivy implementation with zero comments.
+> - **Driver Station Name:** `"1F28P1"` (Class name: `Flower128P1`).
+> - **Intake Helper Rule:** `intakeHelper` is disabled (`0.0`) during shooting (`combinedShootLogic()`), but runs during flower collection.
+> - **Code Style:** Zero comments.
 
 ## Proposed Changes
 
 ### BiobuzzAuto
 
-#### [NEW] [LimelightWaitStartRedP2.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/LimelightWaitStartRedP2.java)
-- Implement `LimelightWaitStartRedP2` with travel-first pathing, pre-spin, Limelight tag detection (`30..33`), 3-second settle, shooting, and park path.
-
-#### [NEW] [LimelightWaitStartBlueP2.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/LimelightWaitStartBlueP2.java)
-- Implement `LimelightWaitStartBlueP2` with travel-first pathing, pre-spin, Limelight tag detection (`38..41`), 3-second settle, shooting, and park path.
+#### [MODIFY] [Flower128P1.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/Flower128P1.java)
+- Update poses, 4-path builder, and sequential Ivy command logic.
 
 ## Verification Plan
 
