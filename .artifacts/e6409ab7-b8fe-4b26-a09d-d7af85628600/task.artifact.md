@@ -1,6 +1,6 @@
-# Task List - Update Flower128P1 Autonomous Routine & Poses
+# Task List - Create Flower228P1 Autonomous OpMode
 
 - [x] Create implementation plan
-- [x] Create Flower128P1.java under BiobuzzAuto package
+- [x] Create Flower228P1.java under BiobuzzAuto package (DS Name: "2F28P1")
 - [x] Verify build with gradle build
 - [x] Create walkthrough artifact

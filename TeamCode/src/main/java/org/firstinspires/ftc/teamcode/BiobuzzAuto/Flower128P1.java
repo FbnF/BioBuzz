@@ -51,9 +51,9 @@ public class Flower128P1 extends LinearOpMode {
     public static double startY = 8.6331;
     public static double startRotation = 90;
 
-    public static double path1X = 16.2407;
-    public static double path1Y = 49.1687;
-    public static double path1Rotation = 167;
+    public static double path1X = 14.9745;
+    public static double path1Y = 43.8505;
+    public static double path1Rotation = 158;
 
     public static double point2Control1X = 31.4384;
     public static double point2Control1Y = 63.5877;
@@ -61,7 +61,7 @@ public class Flower128P1 extends LinearOpMode {
 
     public static double point2X = 33.5318;
     public static double point2Y = 129.3366;
-    public static double point2Rotation = 335;
+    public static double point2Rotation = 304;
 
     public static double point3X = 12.6384;
     public static double point3Y = 124.7476;
