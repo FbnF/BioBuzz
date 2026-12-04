@@ -95,7 +95,7 @@ public class TeleOpMainBlue extends LinearOpMode {
         follower.setStartingPose(startPose);
         follower.startTeleopDrive(true);
 
-        logger.init(hardwareMap, follower::getPose);
+      //  logger.init(hardwareMap, follower::getPose);
         alignController = new PDController(ShooterConfig.ALIGN_KP, ShooterConfig.ALIGN_KD);
         rightEncoder = hardwareMap.get(DcMotorEx.class, "rightFront");
         leftEncoder = hardwareMap.get(DcMotorEx.class, "leftFront");

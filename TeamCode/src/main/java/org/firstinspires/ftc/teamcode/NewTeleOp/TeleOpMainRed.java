@@ -66,7 +66,7 @@ public class TeleOpMainRed extends LinearOpMode {
         follower.setStartingPose(new Pose(0,0,0));
         follower.startTeleopDrive(true);
 
-        logger.init(hardwareMap, follower::getPose);
+       // logger.init(hardwareMap, follower::getPose);
         alignController = new PDController(ShooterConfig.ALIGN_KP, ShooterConfig.ALIGN_KD);
 
         waitForStart();

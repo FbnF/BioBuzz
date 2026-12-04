@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.NewTeleOp.Services;
 
+import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.utils.TinyCsvLoggerFlex;
 import com.pedropathing.geometry.Pose;
 import java.util.function.Supplier;
@@ -22,22 +24,24 @@ public class LoggingService {
         return instance;
     }
 
-    public void init(HardwareMap hardwareMap, Supplier<Pose> poseSupplier) {
+        public void init(HardwareMap hardwareMap, Pose pose, LLResult result) {
         if (!enabled) return;
 
         RobotHardware robot = RobotHardware.getInstance();
         VisionService vision = VisionService.getInstance();
         ShooterService shooter = ShooterService.getInstance();
 
+        Pose3D LLpose = result.getBotpose_MT2();
+
+
         logger = TinyCsvLoggerFlex.create(
                 hardwareMap,
                 "teleop_new",
-                TinyCsvLoggerFlex.doubleCol("dist_filt", vision::getDistance),
-                TinyCsvLoggerFlex.doubleCol("tx", vision::getTx),
-                TinyCsvLoggerFlex.doubleCol("target_tps", shooter::getFinalTPS),
-                TinyCsvLoggerFlex.motorEx("launch", robot.launchMotor),
-                TinyCsvLoggerFlex.motorEx("intake", robot.intakeMotor),
-                TinyCsvLoggerFlex.pedroPose("pose", poseSupplier)
+            //    TinyCsvLoggerFlex.doubleCol("Limelight X", LLpose::x),
+             //   TinyCsvLoggerFlex.doubleCol("Limelight Y", LLpose::y),
+                TinyCsvLoggerFlex.doubleCol("Pose X", pose::getX),
+                TinyCsvLoggerFlex.doubleCol("Pose Y", pose::getY)
+
         );
     }
 

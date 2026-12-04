@@ -53,7 +53,7 @@ public class LocalizationService {
         return finalPose;
     }
 
-    private static Pose MT2ToPedro(Pose3D megaTag2) {
+    public static Pose MT2ToPedro(Pose3D megaTag2) {
 
         Position posInches = megaTag2.getPosition().toUnit(DistanceUnit.INCH);
 
