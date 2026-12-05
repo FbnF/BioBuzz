@@ -95,7 +95,7 @@ public class Flower128P1 extends LinearOpMode {
                 .build();
     }
 
-    public Command combinedShootLogic(double targetVel) {
+    public Command combinedShootLogic(double targetVel, long waitDurationMs) {
         return sequential(
                 waitUntil(() -> Math.abs(shooter.getVelocity() - targetVel) < ShooterConfig.TPS_TOL),
                 parallel(
@@ -103,10 +103,10 @@ public class Flower128P1 extends LinearOpMode {
                         instant(() -> blockServo.setPosition(0.38)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS)),
                         instant(() -> flowerServo.setPower(1.0))
                 ),
-                waitMs(4000),
+                waitMs(waitDurationMs),
                 instant(() -> {
                     feed.setPower(0);
                     blockServo.setPosition(0.26);
@@ -115,6 +115,7 @@ public class Flower128P1 extends LinearOpMode {
                     sideServo.setPower(0);
                     intakeHelper.setPower(0);
                     flowerServo.setPower(0);
+                    frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
                 })
         );
     }
@@ -122,7 +123,7 @@ public class Flower128P1 extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 instant(() -> shooter.setVelocity(shooter_Vel)),
-                combinedShootLogic(shooter_Vel),
+                combinedShootLogic(shooter_Vel, 4000),
                 parallel(
                         follow(follower, path1Chain, true).raceWith(waitMs(2000)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
@@ -133,7 +134,7 @@ public class Flower128P1 extends LinearOpMode {
                         instant(() -> shooter.setVelocity(800))
                 ),
                 parallel(
-                        waitMs(1500),
+                        waitMs(2000),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
@@ -150,7 +151,7 @@ public class Flower128P1 extends LinearOpMode {
                         follow(follower, path2Chain, true),
                         instant(() -> shooter.setVelocity(shooter_Vel_2))
                 ),
-                combinedShootLogic(shooter_Vel_2),
+                combinedShootLogic(shooter_Vel_2, 7000),
                 follow(follower, path3Chain, true),
                 instant(() -> {
                     feed.setPower(0);

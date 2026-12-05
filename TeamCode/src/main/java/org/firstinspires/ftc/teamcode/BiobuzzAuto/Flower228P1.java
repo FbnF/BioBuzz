@@ -51,29 +51,33 @@ public class Flower228P1 extends LinearOpMode {
     public static double startY = 8.6331;
     public static double startRotation = 90;
 
-    public static double path1X = 14.0;
-    public static double path1Y = 42.5;
-    public static double path1Rotation = 158;
+    public static double path1X = 14.9745;
+    public static double path1Y = 46.1914;
+    public static double path1Rotation = 163;
 
     public static double point2Control1X = 31.4384;
     public static double point2Control1Y = 63.5877;
     public static double point2Control1Rotation = 0;
 
     public static double point2X = 33.5318;
-    public static double point2Y = 129.3366;
+    public static double point2Y = 129.346;
     public static double point2Rotation = 304;
 
-    public static double point3X = 41.7626;
-    public static double point3Y = 109.3348;
-    public static double point3Rotation = 185;
+    public static double point3X = 27.1744;
+    public static double point3Y = 115.9469;
+    public static double point3Rotation = 250;
 
-    public static double point4X = 44.0898;
-    public static double point4Y = 128.7746;
-    public static double point4Rotation = 67;
+    public static double point4X = 45.3675;
+    public static double point4Y = 117.5033;
+    public static double point4Rotation = 200;
 
-    public static double point5X = 12.6384;
-    public static double point5Y = 124.7476;
-    public static double point5Rotation = 290;
+    public static double point5X = 40.0898;
+    public static double point5Y = 131.7746;
+    public static double point5Rotation = 185;
+
+    public static double point6X = 12.6384;
+    public static double point6Y = 124.7476;
+    public static double point6Rotation = 290;
 
     private final Pose startPose = new Pose(startX, startY, Math.toRadians(startRotation));
     private final Pose path1Pose = new Pose(path1X, path1Y, Math.toRadians(path1Rotation));
@@ -82,8 +86,9 @@ public class Flower228P1 extends LinearOpMode {
     private final Pose point3Pose = new Pose(point3X, point3Y, Math.toRadians(point3Rotation));
     private final Pose point4Pose = new Pose(point4X, point4Y, Math.toRadians(point4Rotation));
     private final Pose point5Pose = new Pose(point5X, point5Y, Math.toRadians(point5Rotation));
+    private final Pose point6Pose = new Pose(point6X, point6Y, Math.toRadians(point6Rotation));
 
-    private PathChain path1Chain, path2Chain, path3Chain, path4Chain, path5Chain;
+    private PathChain path1Chain, path2Chain, path3Chain, path4Chain, path5Chain, path6Chain;
 
     public void buildPaths() {
         path1Chain = follower.pathBuilder()
@@ -115,6 +120,12 @@ public class Flower228P1 extends LinearOpMode {
                 .setLinearHeadingInterpolation(point4Pose.getHeading(), point5Pose.getHeading())
                 .setGlobalDeceleration()
                 .build();
+
+        path6Chain = follower.pathBuilder()
+                .addPath(new BezierLine(point5Pose, point6Pose))
+                .setLinearHeadingInterpolation(point5Pose.getHeading(), point6Pose.getHeading())
+                .setGlobalDeceleration()
+                .build();
     }
 
     public Command combinedShootLogic(double targetVel) {
@@ -126,7 +137,7 @@ public class Flower228P1 extends LinearOpMode {
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS)),
-                        instant(() -> flowerServo.setPower(1.0))
+                        instant(() -> flowerServo.setPower(0.0))
                 ),
                 waitMs(4000),
                 instant(() -> {
@@ -175,8 +186,9 @@ public class Flower228P1 extends LinearOpMode {
                 ),
                 combinedShootLogic(shooter_Vel_2),
                 follow(follower, path3Chain, true),
+                follow(follower, path4Chain, true),
                 parallel(
-                        follow(follower, path4Chain, true).raceWith(waitMs(2000)),
+                        follow(follower, path5Chain, true).raceWith(waitMs(2000)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
@@ -197,7 +209,7 @@ public class Flower228P1 extends LinearOpMode {
                     intakeHelper.setPower(0);
                     flowerServo.setPower(0);
                 }),
-                follow(follower, path5Chain, true),
+                follow(follower, path6Chain, true),
                 instant(() -> {
                     feed.setPower(0);
                     blockServo.setPosition(0.26);
