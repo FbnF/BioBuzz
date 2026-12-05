@@ -30,7 +30,7 @@ import org.firstinspires.ftc.teamcode.configs.ShooterConfig;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 @Configurable
-@Autonomous(name = "1F28P1", group = "Autonomous")
+@Autonomous(name = "Tip1P1", group = "Autonomous")
 public class Flower128P1 extends LinearOpMode {
 
     private Follower follower;
