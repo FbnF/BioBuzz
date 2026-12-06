@@ -54,19 +54,26 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
     public static double startPoseY = 133.218;
     public static double startPoseRotation = 270;
 
+    public static double path1X = 58.9873;
+    public static double path1Y = 106.9488;
+    public static double path1Rotation = 190;
 
+    public static double point2X = 40.5065;
+    public static double point2Y = 129.0519;
+    public static double point2Rotation = 73;
 
-    public static double point1Control1X = 54.8604;
-    public static double point1Control1Y = 117.7612;
-    public static double point1Control1Rotation = 0;
+    public static double point3X = 43.2;
+    public static double point3Y = 128.0;
+    public static double point3Rotation = 73;
 
-    public static double parkPoseX = 11.884;
+    public static double point4X = 33.5318;
+    public static double point4Y = 125.346;
+    public static double point4Rotation = 304;
 
+    public static double parkPoseX = 16.884;
     public static double parkPoseY = 119.9909;
+    public static double parkPoseRotation = 270;
 
-    public static double parkPoseRotation = 290;
-
-  // EM backup poses
     public static double emShootX = 57.9827;
     public static double emShootY = 35;
 
@@ -88,8 +95,10 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
 
 
     private final Pose startPose = new Pose(startPoseX, startPoseY, Math.toRadians(startPoseRotation));
-    private final Pose point1Control1 = new Pose(point1Control1X, point1Control1Y, Math.toRadians(point1Control1Rotation));
-
+    private final Pose path1Pose = new Pose(path1X, path1Y, Math.toRadians(path1Rotation));
+    private final Pose point2Pose = new Pose(point2X, point2Y, Math.toRadians(point2Rotation));
+    private final Pose point3Pose = new Pose(point3X, point3Y, Math.toRadians(point3Rotation));
+    private final Pose point4Pose = new Pose(point4X, point4Y, Math.toRadians(point4Rotation));
     private final Pose parkPose = new Pose(parkPoseX, parkPoseY, Math.toRadians(parkPoseRotation));
 
     private final Pose emPath1 = new Pose(startPoseX, emShootY, Math.toRadians(270));
@@ -98,20 +107,45 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
     private final Pose emPath2 = new Pose(emPath2X, emPath2Y, Math.toRadians(90));
     private final Pose emPark = new Pose(emParkX, emParkY, 0);
 
-
-    private PathChain path1Chain, emPath1Chain, emRotationChain, emPath2Chain,emParkChain;
+    private PathChain path1Chain, path2Chain, path3Chain, path4Chain, path5Chain, emPath1Chain, emRotationChain, emPath2Chain, emParkChain;
 
     public void buildPaths() {
         path1Chain = follower.pathBuilder()
-                .addPath(new BezierCurve(startPose, point1Control1, parkPose))
-                .setLinearHeadingInterpolation(startPose.getHeading(), parkPose.getHeading())
+                .addPath(new BezierLine(startPose, path1Pose))
+                .setLinearHeadingInterpolation(startPose.getHeading(), path1Pose.getHeading())
                 .setGlobalDeceleration()
                 .build();
+
+        path2Chain = follower.pathBuilder()
+                .addPath(new BezierLine(path1Pose, point2Pose))
+                .setLinearHeadingInterpolation(path1Pose.getHeading(), point2Pose.getHeading())
+                .setGlobalDeceleration()
+                .build();
+
+        path3Chain = follower.pathBuilder()
+                .addPath(new BezierLine(point2Pose, point3Pose))
+                .setLinearHeadingInterpolation(point2Pose.getHeading(), point3Pose.getHeading())
+                .setGlobalDeceleration()
+                .build();
+
+        path4Chain = follower.pathBuilder()
+                .addPath(new BezierLine(point3Pose, point4Pose))
+                .setLinearHeadingInterpolation(point3Pose.getHeading(), point4Pose.getHeading())
+                .setGlobalDeceleration()
+                .build();
+
+        path5Chain = follower.pathBuilder()
+                .addPath(new BezierLine(point4Pose, parkPose))
+                .setLinearHeadingInterpolation(point4Pose.getHeading(), parkPose.getHeading())
+                .setGlobalDeceleration()
+                .build();
+
         emPath1Chain = follower.pathBuilder()
                 .addPath(new BezierLine(startPose, emPath1))
                 .setLinearHeadingInterpolation(startPose.getHeading(), emPath1.getHeading())
                 .setGlobalDeceleration()
                 .build();
+
         emRotationChain = follower.pathBuilder()
                 .addPath(new BezierLine(emPath1, emRotate))
                 .setLinearHeadingInterpolation(emPath1.getHeading(), emRotate.getHeading())
@@ -123,6 +157,7 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
                 .setLinearHeadingInterpolation(emRotate.getHeading(), emPath2.getHeading())
                 .setGlobalDeceleration()
                 .build();
+
         emParkChain = follower.pathBuilder()
                 .addPath(new BezierLine(emPath2, emPark))
                 .setLinearHeadingInterpolation(emPath2.getHeading(), emPark.getHeading())
@@ -157,63 +192,100 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
     }
 
     public Command autoRoutine() {
-
-            return sequential(
-            parallel(
-                    waitUntil(() -> vision.isCurrentlySeeing()),
-                    instant(() -> shooter.setVelocity(shooter_Vel)),
-                    instant(() -> blockServo.setPosition(0.26))
-            ),
-                    combinedShootLogic(),
-                    follow(follower, path1Chain, true),
-                    instant(() -> {
-                        feed.setPower(0);
-                        blockServo.setPosition(0.26);
-                        shooter.setVelocity(0);
-                        intake.setPower(0);
-                        sideServo.setPower(0);
-                        intakeHelper.setPower(0);
-                        flowerServo.setPower(0);
-                        frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
-                    })
-            );
-
-
-
-
-
-
-
+        return sequential(
+                parallel(
+                        waitUntil(() -> vision.isCurrentlySeeing()),
+                        instant(() -> shooter.setVelocity(shooter_Vel)),
+                        instant(() -> blockServo.setPosition(0.26))
+                ),
+                combinedShootLogic(),
+                parallel(
+                        follow(follower, path1Chain, true),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
+                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
+                        instant(() -> sideServo.setPower(1.0)),
+                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
+                        instant(() -> flowerServo.setPower(1.0))
+                ),
+                parallel(
+                        follow(follower, path2Chain, true),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
+                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
+                        instant(() -> sideServo.setPower(1.0)),
+                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
+                        instant(() -> flowerServo.setPower(1.0))
+                ),
+                parallel(
+                        follow(follower, path3Chain, true).raceWith(waitMs(2000)),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
+                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
+                        instant(() -> sideServo.setPower(1.0)),
+                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
+                        instant(() -> flowerServo.setPower(1.0))
+                ),
+                parallel(
+                        waitMs(2000),
+                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
+                        instant(() -> sideServo.setPower(1.0)),
+                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
+                        instant(() -> flowerServo.setPower(1.0)),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS))
+                ),
+                instant(() -> {
+                    intake.setPower(0);
+                    sideServo.setPower(0);
+                    intakeHelper.setPower(0);
+                    flowerServo.setPower(0);
+                }),
+                parallel(
+                        follow(follower, path4Chain, true),
+                        instant(() -> shooter.setVelocity(shooter_Vel)),
+                        instant(() -> blockServo.setPosition(0.26))
+                ),
+                combinedShootLogic(),
+                parallel(
+                        follow(follower, path5Chain, true),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS))
+                ),
+                instant(() -> {
+                    feed.setPower(0);
+                    blockServo.setPosition(0.26);
+                    shooter.setVelocity(0);
+                    intake.setPower(0);
+                    sideServo.setPower(0);
+                    intakeHelper.setPower(0);
+                    flowerServo.setPower(0);
+                    frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
+                })
+        );
     }
+
     public Command emAutoRoutine() {
         isEmAutoRoutine = true;
-            return sequential(
-                    parallel(
-                            waitUntil(() -> !vision.isCurrentlySeeing()),
-                            instant(() -> shooter.setVelocity(shooter_Vel)),
-                            instant(() -> blockServo.setPosition(0.26)),
-                            instant(() -> intake.setPower(.9))
-                    ),
-                    follow(follower, emPath1Chain),
-                    follow(follower, emRotationChain, true),
-                    combinedShootLogic(),
-                    instant(() -> {
-                        feed.setPower(0);
-                        blockServo.setPosition(0.26);
-                        shooter.setVelocity(0);
-                        intake.setPower(0);
-                        sideServo.setPower(0);
-                        intakeHelper.setPower(0);
-                        flowerServo.setPower(0);
-                        frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
-                    }),
-                    follow(follower, emPath2Chain, true),
-                    follow(follower, emParkChain, true)
-
-
-            );
+        return sequential(
+                parallel(
+                        waitUntil(() -> !vision.isCurrentlySeeing()),
+                        instant(() -> shooter.setVelocity(shooter_Vel)),
+                        instant(() -> blockServo.setPosition(0.26)),
+                        instant(() -> intake.setPower(.9))
+                ),
+                follow(follower, emPath1Chain),
+                follow(follower, emRotationChain, true),
+                combinedShootLogic(),
+                instant(() -> {
+                    feed.setPower(0);
+                    blockServo.setPosition(0.26);
+                    shooter.setVelocity(0);
+                    intake.setPower(0);
+                    sideServo.setPower(0);
+                    intakeHelper.setPower(0);
+                    flowerServo.setPower(0);
+                    frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
+                }),
+                follow(follower, emPath2Chain, true),
+                follow(follower, emParkChain, true)
+        );
     }
-
 
     @Override
     public void runOpMode() {
@@ -248,9 +320,8 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
         buildPaths();
         follower.setStartingPose(startPose);
 
-        telemetry.addLine("LimelightWaitStartBlueP3 Ready.");
+        telemetry.addLine("Tip1BlueP2 Ready.");
         telemetry.update();
-
 
         waitForStart();
 
@@ -261,7 +332,6 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
             follower.update();
             vision.update();
 
-            // If the Limelight spots a tag within the 15 seconds, run primary auto immediately!
             if (vision.isCurrentlySeeing()) {
                 break;
             }
@@ -271,7 +341,6 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
             telemetry.update();
         }
 
-        // Now schedule the correct routine based on whether we saw a tag or timed out
         if (vision.isCurrentlySeeing()) {
             schedule(autoRoutine());
         } else {
@@ -279,7 +348,6 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
         }
 
         while (opModeIsActive()) {
-
             follower.update();
             vision.update();
             Scheduler.execute();

@@ -1,27 +1,25 @@
-# Implementation Plan - Create Flower228P1 Autonomous OpMode
+# Implementation Plan - Add 4th Path Shooting Position to LimelightWaitStartBlueP3
 
-Create the new `Flower228P1` autonomous OpMode under package `org.firstinspires.ftc.teamcode.BiobuzzAuto` with DS name `"2F28P1"`. This routine extends `Flower128P1` (`1F28P1`) with a 4-path sequence that includes **two** separate flower intake positions before parking:
-1. **Start:** Initial shoot at `(54.8604, 8.6331, 90°)` (1165 TPS).
-2. **Path 1:** Line to `(14.9745, 43.8505, 158°)` (First flower intake position + drop flower).
-3. **Path 2:** Curve via control point `(31.4384, 63.5877, 0°)` to `(33.5318, 129.3366, 304°)` (Shooting position 2 at 1175 TPS).
-4. **Second Shoot:** Fires at `(33.5318, 129.3366, 304°)`.
-5. **Path 3:** Line to `(41.1252, 125.3931, 67°)` (Second flower intake position + drop flower / intaking wait).
-6. **Path 4:** Line to park at `(12.6384, 124.7476, 290°)` (Raise flower on arrival).
-7. **Code Style:** Clean Pedro 2 + Ivy implementation with zero comments.
+Update `LimelightWaitStartBlueP3.java` (`Tip1BlueP2`) to incorporate a new 4th path shooting position before parking:
+1. **Path 1 & 2 & 3 (Flower Intake):** Keep flower down (`FRONT_SERVO_FLOWER_POS`) and actively running through path 1, path 2, and path 3 (flower intake at `point3`).
+2. **Path 4 (New Shooting Position):** Travel to `point4` (`33.5318, 129.346, 304°`), pre-spin flywheel, and execute `combinedShootLogic()` (second shoot). Flower stays down during travel to path 4.
+3. **Path 5 (Park):** Travel from `point4` to `parkPose`. During travel to park, raise the flower back up (`FRONT_SERVO_INIT_POS`).
+4. **Configurability:** All new coordinates (`point4X`, `point4Y`, `point4Rotation`) will be `public static double` fields annotated with `@Configurable` for Driver Station tuning.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Driver Station Name:** `"2F28P1"` (Class name: `Flower228P1`).
-> - **Dual Flower Intakes:** Flower intake runs at Path 1 and Path 3.
-> - **Code Style:** Zero comments.
+> - **5-Path Sequence:** Start (preload shoot) -> Path 1 -> Path 2 -> Path 3 (flower intake) -> Path 4 (second shoot) -> Path 5 (park).
+> - **Flower Timing:** Flower stays down through paths 1, 2, 3, and 4, and is only raised to `FRONT_SERVO_INIT_POS` during travel on path 5 to park.
+> - **Code Style:** Clean Pedro 2 + Ivy implementation with zero comments.
 
 ## Proposed Changes
 
 ### BiobuzzAuto
 
-#### [NEW] [Flower228P1.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/Flower228P1.java)
-- Implement `Flower228P1` with 4 paths, dual flower intake positions, 2 shooting stops, and parking.
+#### [MODIFY] [LimelightWaitStartBlueP3.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/LimelightWaitStartBlueP3.java)
+- Add `point4Pose` and `path4Chain`, `path5Chain`.
+- Update `autoRoutine()` to include shooting at `point4` and raising the flower during the final park path.
 
 ## Verification Plan
 

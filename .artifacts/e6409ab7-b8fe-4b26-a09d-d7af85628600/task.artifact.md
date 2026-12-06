@@ -1,6 +1,6 @@
-# Task List - Create Flower228P1 Autonomous OpMode
+# Task List - Add 4th Path Shooting Position to LimelightWaitStartBlueP3
 
 - [x] Create implementation plan
-- [x] Create Flower228P1.java under BiobuzzAuto package (DS Name: "2F28P1")
-- [x] Verify build with gradle build
-- [x] Create walkthrough artifact
+- [/] Update LimelightWaitStartBlueP3.java with point4 shooting position and updated flower raise timing
+- [ ] Verify build with gradle build
+- [ ] Create walkthrough artifact

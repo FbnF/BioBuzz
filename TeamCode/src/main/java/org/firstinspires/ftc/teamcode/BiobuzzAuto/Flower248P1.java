@@ -77,7 +77,6 @@ public class Flower248P1 extends LinearOpMode {
 
     public static double point6X = 33.5318;
     public static double point6Y = 129.346;
-
     public static double point6Rotation = 310;
 
     public static double point7X = 16;
