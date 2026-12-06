@@ -1,7 +1,6 @@
-package org.firstinspires.ftc.teamcode.BiobuzzAuto;
+package org.firstinspires.ftc.teamcode.BiobuzzAuto.Disabled;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -14,6 +13,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.PathChain;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -21,19 +21,20 @@ import org.firstinspires.ftc.teamcode.configs.ShooterConfig;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 @Configurable
-@Autonomous(name = "0LeaveParkP3", group = "Autonomous")
-public class ZeroLeaveParkP3 extends LinearOpMode {
-
+@Disabled
+@Autonomous(name = "0LeaveParkP2", group = "Autonomous")
+public class ZeroLeaveParkP2 extends LinearOpMode {
     private Servo frontServo;
+
     private Follower follower;
 
-    public static double startPoseX = 31.9472;
-    public static double startPoseY = 132.3813;
-    public static double startPoseRotation = 270;
+    public static double startPoseX = 8.8966;
+    public static double startPoseY = 77.6421;
+    public static double startPoseRotation = 0;
 
-    public static double parkPoseX = 13.5283;
-    public static double parkPoseY = 120.7266;
-    public static double parkPoseRotation = 290;
+    public static double parkPoseX = 12.5687;
+    public static double parkPoseY = 123.8756;
+    public static double parkPoseRotation = 0;
 
     private final Pose startPose = new Pose(startPoseX, startPoseY, Math.toRadians(startPoseRotation));
     private final Pose parkPose = new Pose(parkPoseX, parkPoseY, Math.toRadians(parkPoseRotation));
@@ -67,10 +68,10 @@ public class ZeroLeaveParkP3 extends LinearOpMode {
         buildPaths();
         follower.setStartingPose(startPose);
         frontServo = hardwareMap.get(Servo.class, "frontServo");
-
-        telemetry.addLine("RED28LeavePark Ready.");
+        telemetry.addLine("0LeaveParkP2 Ready.");
         telemetry.update();
         frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
+
         waitForStart();
 
         if (isStopRequested()) return;

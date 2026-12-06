@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.BiobuzzAuto;
+package org.firstinspires.ftc.teamcode.BiobuzzAuto.Disabled;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
