@@ -70,25 +70,14 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
     public static double emShootX = 57.9827;
     public static double emShootY = 35;
 
-    public static double emRotateX = 61;
+    public static double emRotateX = 58;
     public static double emRotateY = 10;
     public static double emShootRotation = 90;
-
-    public static double emPath1ControlX1 = 20.9703;
-    public static double emPath1ControlY1 = 105.6004;
-
-
-    public static double emPath1ControlX2 = 16.1367;
-    public static double emPath1ControlY2 = 46.0326;
-
-
-    public static double emPath2ControlX1 = 25.5532;
-    public static double emPath2ControlY1 = 42.9631;
 
     public static double emPath2X = 62.2006;
     public static double emPath2Y = 100;
 
-    public static double emParkX = 16;
+    public static double emParkX = 14;
     public static double emParkY = 118.9068;
     public static double emPath2Rotation = 0;
 
@@ -202,7 +191,8 @@ public class LimelightWaitStartBlueP3 extends LinearOpMode {
                     parallel(
                             waitUntil(() -> !vision.isCurrentlySeeing()),
                             instant(() -> shooter.setVelocity(shooter_Vel)),
-                            instant(() -> blockServo.setPosition(0.26))
+                            instant(() -> blockServo.setPosition(0.26)),
+                            instant(() -> intake.setPower(.9))
                     ),
                     follow(follower, emPath1Chain),
                     follow(follower, emRotationChain, true),
