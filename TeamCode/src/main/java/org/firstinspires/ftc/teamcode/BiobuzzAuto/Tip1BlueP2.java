@@ -55,14 +55,14 @@ public class Tip1BlueP2 extends LinearOpMode {
 
     public static double path1X = 58.9873;
     public static double path1Y = 106.9488;
-    public static double path1Rotation = 190;
+    public static double path1Rotation = 89;
 
-    public static double point2X = 40.5065;
-    public static double point2Y = 129.0519;
+    public static double point2X = 44.5065;
+    public static double point2Y = 120.0519;
     public static double point2Rotation = 73;
 
-    public static double point3X = 43.2;
-    public static double point3Y = 128.0;
+    public static double point3X = 41.4;
+    public static double point3Y = 125.0;
     public static double point3Rotation = 73;
 
     public static double point4X = 33.5318;
