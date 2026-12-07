@@ -73,25 +73,31 @@ public class Tip1BlueP2 extends LinearOpMode {
     public static double parkPoseY = 119.9909;
     public static double parkPoseRotation = 270;
 
-    public static double emShootX = 57.9827;
-    public static double emShootY = 35;
+    public static double emPath1X = 62.9827;
+    public static double emPath1Y = 35.0;
+    public static double emPath1Rotation = 270;
 
-    public static double emRotateX = 58;
-    public static double emRotateY = 10;
-    public static double emShootRotation = 90;
+    public static double emPath2X = 48.2768;
+    public static double emPath2Y = 35.1998;
+    public static double emPath2Rotation = 270;
 
-    public static double emPath2X = 62.2006;
-    public static double emPath2Y = 100;
+    public static double emPath3X = 57.0;
+    public static double emPath3Y = 10.0;
+    public static double emPath3Rotation = 90;
 
-    public static double emParkX = 14;
-    public static double emParkY = 118.9068;
-    public static double emPath2Rotation = 0;
+    public static double emPath4X = 30.9509;
+    public static double emPath4Y = 34.9163;
+    public static double emPath4Rotation = 90;
+
+    public static double emPath5X = 32.0063;
+    public static double emPath5Y = 121.5004;
+    public static double emPath5Rotation = 90;
+
+    public static double emParkX = 14.6747;
+    public static double emParkY = 119.1721;
+    public static double emParkRotation = 90;
 
     private boolean isEmAutoRoutine = false;
-
-
-
-
 
     private final Pose startPose = new Pose(startPoseX, startPoseY, Math.toRadians(startPoseRotation));
     private final Pose path1Pose = new Pose(path1X, path1Y, Math.toRadians(path1Rotation));
@@ -100,13 +106,14 @@ public class Tip1BlueP2 extends LinearOpMode {
     private final Pose point4Pose = new Pose(point4X, point4Y, Math.toRadians(point4Rotation));
     private final Pose parkPose = new Pose(parkPoseX, parkPoseY, Math.toRadians(parkPoseRotation));
 
-    private final Pose emPath1 = new Pose(startPoseX, emShootY, Math.toRadians(270));
+    private final Pose emP1 = new Pose(emPath1X, emPath1Y, Math.toRadians(emPath1Rotation));
+    private final Pose emP2 = new Pose(emPath2X, emPath2Y, Math.toRadians(emPath2Rotation));
+    private final Pose emP3 = new Pose(emPath3X, emPath3Y, Math.toRadians(emPath3Rotation));
+    private final Pose emP4 = new Pose(emPath4X, emPath4Y, Math.toRadians(emPath4Rotation));
+    private final Pose emP5 = new Pose(emPath5X, emPath5Y, Math.toRadians(emPath5Rotation));
+    private final Pose emP6 = new Pose(emParkX, emParkY, Math.toRadians(emParkRotation));
 
-    private final Pose emRotate = new Pose(emRotateX, emRotateY, Math.toRadians(emShootRotation));
-    private final Pose emPath2 = new Pose(emPath2X, emPath2Y, Math.toRadians(90));
-    private final Pose emPark = new Pose(emParkX, emParkY, 0);
-
-    private PathChain path1Chain, path2Chain, path3Chain, path4Chain, path5Chain, emPath1Chain, emRotationChain, emPath2Chain, emParkChain;
+    private PathChain path1Chain, path2Chain, path3Chain, path4Chain, path5Chain, emPath1Chain, emPath2Chain, emPath3Chain, emPath4Chain, emPath5Chain, emParkChain;
 
     public void buildPaths() {
         path1Chain = follower.pathBuilder()
@@ -140,26 +147,38 @@ public class Tip1BlueP2 extends LinearOpMode {
                 .build();
 
         emPath1Chain = follower.pathBuilder()
-                .addPath(new BezierLine(startPose, emPath1))
-                .setLinearHeadingInterpolation(startPose.getHeading(), emPath1.getHeading())
-                .setGlobalDeceleration()
-                .build();
-
-        emRotationChain = follower.pathBuilder()
-                .addPath(new BezierLine(emPath1, emRotate))
-                .setLinearHeadingInterpolation(emPath1.getHeading(), emRotate.getHeading())
+                .addPath(new BezierLine(startPose, emP1))
+                .setLinearHeadingInterpolation(startPose.getHeading(), emP1.getHeading())
                 .setGlobalDeceleration()
                 .build();
 
         emPath2Chain = follower.pathBuilder()
-                .addPath(new BezierLine(emRotate, emPath2))
-                .setLinearHeadingInterpolation(emRotate.getHeading(), emPath2.getHeading())
+                .addPath(new BezierLine(emP1, emP2))
+                .setLinearHeadingInterpolation(emP1.getHeading(), emP2.getHeading())
+                .setGlobalDeceleration()
+                .build();
+
+        emPath3Chain = follower.pathBuilder()
+                .addPath(new BezierLine(emP2, emP3))
+                .setLinearHeadingInterpolation(emP2.getHeading(), emP3.getHeading())
+                .setGlobalDeceleration()
+                .build();
+
+        emPath4Chain = follower.pathBuilder()
+                .addPath(new BezierLine(emP3, emP4))
+                .setLinearHeadingInterpolation(emP3.getHeading(), emP4.getHeading())
+                .setGlobalDeceleration()
+                .build();
+
+        emPath5Chain = follower.pathBuilder()
+                .addPath(new BezierLine(emP4, emP5))
+                .setLinearHeadingInterpolation(emP4.getHeading(), emP5.getHeading())
                 .setGlobalDeceleration()
                 .build();
 
         emParkChain = follower.pathBuilder()
-                .addPath(new BezierLine(emPath2, emPark))
-                .setLinearHeadingInterpolation(emPath2.getHeading(), emPark.getHeading())
+                .addPath(new BezierLine(emP5, emP6))
+                .setLinearHeadingInterpolation(emP5.getHeading(), emP6.getHeading())
                 .setGlobalDeceleration()
                 .build();
     }
@@ -198,14 +217,7 @@ public class Tip1BlueP2 extends LinearOpMode {
                         instant(() -> blockServo.setPosition(0.26))
                 ),
                 combinedShootLogic(),
-                parallel(
-                        follow(follower, path1Chain, true),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
-                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
-                        instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
-                        instant(() -> flowerServo.setPower(1.0))
-                ),
+                follow(follower, path1Chain, true),
                 parallel(
                         follow(follower, path2Chain, true),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
@@ -215,7 +227,7 @@ public class Tip1BlueP2 extends LinearOpMode {
                         instant(() -> flowerServo.setPower(1.0))
                 ),
                 parallel(
-                        follow(follower, path3Chain, true).raceWith(waitMs(2000)),
+                        follow(follower, path3Chain, true).raceWith(waitMs(1500)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
@@ -223,7 +235,7 @@ public class Tip1BlueP2 extends LinearOpMode {
                         instant(() -> flowerServo.setPower(1.0))
                 ),
                 parallel(
-                        waitMs(2000),
+                        waitMs(1500),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
@@ -265,12 +277,19 @@ public class Tip1BlueP2 extends LinearOpMode {
                 parallel(
                         waitUntil(() -> !vision.isCurrentlySeeing()),
                         instant(() -> shooter.setVelocity(shooter_Vel)),
-                        instant(() -> blockServo.setPosition(0.26)),
-                        instant(() -> intake.setPower(.9))
+                        instant(() -> blockServo.setPosition(0.26))
                 ),
-                follow(follower, emPath1Chain),
-                follow(follower, emRotationChain, true),
+                follow(follower, emPath1Chain, true),
+                follow(follower, emPath2Chain, true),
+                parallel(
+                        follow(follower, emPath3Chain, true),
+                        instant(() -> shooter.setVelocity(shooter_Vel)),
+                        instant(() -> blockServo.setPosition(0.26))
+                ),
                 combinedShootLogic(),
+                follow(follower, emPath4Chain, true),
+                follow(follower, emPath5Chain, true),
+                follow(follower, emParkChain, true),
                 instant(() -> {
                     feed.setPower(0);
                     blockServo.setPosition(0.26);
@@ -280,9 +299,7 @@ public class Tip1BlueP2 extends LinearOpMode {
                     intakeHelper.setPower(0);
                     flowerServo.setPower(0);
                     frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
-                }),
-                follow(follower, emPath2Chain, true),
-                follow(follower, emParkChain, true)
+                })
         );
     }
 
@@ -319,7 +336,7 @@ public class Tip1BlueP2 extends LinearOpMode {
         buildPaths();
         follower.setStartingPose(startPose);
 
-        telemetry.addLine("Tip1BlueP2 Ready.");
+        telemetry.addLine("Tip1BLUEP2 Ready.");
         telemetry.update();
 
         waitForStart();
