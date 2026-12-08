@@ -1,15 +1,16 @@
 package org.firstinspires.ftc.teamcode.NewTeleOp;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.geometry.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.NewTeleOp.Services.LedService;
-import org.firstinspires.ftc.teamcode.NewTeleOp.Services.LocalizationService;
 import org.firstinspires.ftc.teamcode.NewTeleOp.Services.LoggingService;
 import org.firstinspires.ftc.teamcode.NewTeleOp.Services.RobotHardware;
 import org.firstinspires.ftc.teamcode.NewTeleOp.Services.ShooterService;
@@ -17,6 +18,7 @@ import org.firstinspires.ftc.teamcode.NewTeleOp.Services.VisionService;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.configs.ShooterConfig;
 import org.firstinspires.ftc.teamcode.utils.PDController;
+import org.firstinspires.ftc.teamcode.NewTeleOp.Services.LocalizationService;
 
 // Main Red TeleOp
 @Configurable
@@ -28,10 +30,10 @@ public class TeleOpMainRed extends LinearOpMode {
     private ShooterService shooter = ShooterService.getInstance();
     private LedService leds = LedService.getInstance();
     private LoggingService logger = LoggingService.getInstance();
-    
+
     private Follower follower;
     private PDController alignController;
-    private double speedFactor = 0.95; 
+    private double speedFactor = 0.95;
 
     public static boolean autoShooter = true;
     private boolean autoSpinArmed = true;
@@ -52,15 +54,13 @@ public class TeleOpMainRed extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-
-
         robot.init(hardwareMap);
         vision.init(hardwareMap);
         vision.reset();
+        vision.setPipelineIndex(3);
         vision.setGoalTagIds(32, 31, 30, 34, 35, 36); // Red 6 goal tag IDs (33 and 37 filtered out)
         shooter.setIsBlue(false);
         robot.launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(500, 3, 0, 4));
-        
         follower = Constants.createFollower(hardwareMap);
         follower.setStartingPose(new Pose(0,0,0));
         follower.startTeleopDrive(true);
@@ -71,14 +71,17 @@ public class TeleOpMainRed extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
+
+
+
             follower.update();
             vision.update();
             leds.update();
             logger.record();
 
             // Drivetrain (GP1)
-            if (gamepad1.a) speedFactor = 0.95; 
-            if (gamepad1.b) speedFactor = 0.40;  
+            if (gamepad1.a) speedFactor = 0.95;
+            if (gamepad1.b) speedFactor = 0.40;
             if (gamepad1.x) speedFactor = 0.70;
             if (gamepad1.y) speedFactor = 1.25;
 
@@ -138,8 +141,7 @@ public class TeleOpMainRed extends LinearOpMode {
                     robot.launchMotor.setPower(0);
                 }
             } else {
-                // Manual presets removed as per new specs
-                robot.launchMotor.setVelocity(1165.0);
+                robot.launchMotor.setVelocity(1142.0);
             }
 
             // Subsystems
@@ -153,7 +155,7 @@ public class TeleOpMainRed extends LinearOpMode {
             } else{
                 currentOffset = ShooterConfig.RED_ALIGN_OFFSET;
             }
-            
+
             // Intake Latching logic (GP2)
             boolean rtPressed = gamepad2.right_trigger > 0.5;
             if (rtPressed && !prevG2RT) {
@@ -202,6 +204,8 @@ public class TeleOpMainRed extends LinearOpMode {
             } else if (gamepad2.x) {
                 robot.feedServo.setPower(0);
             } else if (!isEjecting) {
+                // Auto feed behavior preserved from previous logic if needed,
+                // but user said X is Off, Y is On. I'll stick to explicit controls for now.
                 if (!motorReady && !isLoaded) robot.feedServo.setPower(0);
             }
 
@@ -260,12 +264,12 @@ public class TeleOpMainRed extends LinearOpMode {
             telemetry.addData("Actual TPS", "%.0f", robot.launchMotor.getVelocity());
             telemetry.addData("Ready", motorReady);
             telemetry.addData("Loaded", isLoaded);
-            telemetry.addLine("-----Localization--------");
+            telemetry.addLine("------ Localization Service -------");
             telemetry.addData("SuperPose", LocalizationService.superPose(vision.returnLimelight(hardwareMap), follower, 0.15));
             telemetry.addData("Limelight Pipeline", vision.returnLimelight(hardwareMap).getLatestResult().getPipelineIndex());
             telemetry.update();
         }
-        
+
         robot.launchMotor.setPower(0);
         robot.intakeMotor.setPower(0);
         logger.stop();

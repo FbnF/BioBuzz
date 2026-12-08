@@ -23,6 +23,7 @@ public class VisionService {
     private int[] goalTagIds = new int[]{24};
     private boolean isBlue = false;
     private boolean visionEnabled = true;
+    private int pipelineIndex = 2;
     
     private long lastSeenNs = 0;
     private static final long NULL_DELAY_NS = 2_000_000_000L;
@@ -41,6 +42,7 @@ public class VisionService {
     public void setIsBlue(boolean blue) { this.isBlue = blue; }
     public void setVisionEnabled(boolean enabled) { this.visionEnabled = enabled; }
     public boolean isVisionEnabled() { return visionEnabled; }
+    public void setPipelineIndex(int pipeline) { this.pipelineIndex = pipeline; }
 
     public void reset() {
         filteredDistance = 0.0;
@@ -59,7 +61,7 @@ public class VisionService {
         limelight = hardwareMap.get(Limelight3A.class, "Limelight");
         limelight.setPollRateHz(100);
         limelight.start();
-        limelight.pipelineSwitch(2);
+        limelight.pipelineSwitch(pipelineIndex);
     }
 
     public Limelight3A returnLimelight(HardwareMap hardwareMap){
@@ -84,8 +86,8 @@ public class VisionService {
         hasGoalTag = false;
 
         if (result != null && result.isValid() && result.getStaleness() < 250) {
-            if(result.getPipelineIndex() != 2){
-                limelight.pipelineSwitch(2);
+            if(result.getPipelineIndex() != pipelineIndex){
+                limelight.pipelineSwitch(pipelineIndex);
                 return;
             }
             List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();

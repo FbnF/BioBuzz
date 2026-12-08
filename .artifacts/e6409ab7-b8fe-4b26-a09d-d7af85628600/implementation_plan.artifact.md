@@ -1,25 +1,30 @@
-# Implementation Plan - Add 4th Path Shooting Position to LimelightWaitStartBlueP3
+# Implementation Plan - Revert Limelight Pipeline and Manual Mode Changes
 
-Update `LimelightWaitStartBlueP3.java` (`Tip1BlueP2`) to incorporate a new 4th path shooting position before parking:
-1. **Path 1 & 2 & 3 (Flower Intake):** Keep flower down (`FRONT_SERVO_FLOWER_POS`) and actively running through path 1, path 2, and path 3 (flower intake at `point3`).
-2. **Path 4 (New Shooting Position):** Travel to `point4` (`33.5318, 129.346, 304°`), pre-spin flywheel, and execute `combinedShootLogic()` (second shoot). Flower stays down during travel to path 4.
-3. **Path 5 (Park):** Travel from `point4` to `parkPose`. During travel to park, raise the flower back up (`FRONT_SERVO_INIT_POS`).
-4. **Configurability:** All new coordinates (`point4X`, `point4Y`, `point4Rotation`) will be `public static double` fields annotated with `@Configurable` for Driver Station tuning.
+Revert the recent changes to `VisionService.java`, `TeleOpMainBlue.java`, and `TeleOpMainRed.java` back to their stable pre-correction state:
+1. **Limelight Pipeline:** Revert `VisionService.java` to hardcode pipeline `2` in `init()` and `update()`, removing `setPipelineIndex()`. Remove explicit pipeline calls from `TeleOpMainBlue` and `TeleOpMainRed`.
+2. **Manual Mode:** Revert manual mode in `TeleOpMainBlue` and `TeleOpMainRed` back to the simple pre-latching behavior: when `autoShooter == false` (toggled via GP2 D-Pad Up), it runs `robot.launchMotor.setVelocity(1165.0);`, removing the GP1 D-Pad Up / D-Pad Down 1142 TPS logic.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **5-Path Sequence:** Start (preload shoot) -> Path 1 -> Path 2 -> Path 3 (flower intake) -> Path 4 (second shoot) -> Path 5 (park).
-> - **Flower Timing:** Flower stays down through paths 1, 2, 3, and 4, and is only raised to `FRONT_SERVO_INIT_POS` during travel on path 5 to park.
-> - **Code Style:** Clean Pedro 2 + Ivy implementation with zero comments.
+> - **Stable Revert:** Restores the exact pre-correction manual mode (fixed 1165 TPS) and fixed pipeline 2 behavior to ensure match reliability.
 
 ## Proposed Changes
 
-### BiobuzzAuto
+### NewTeleOp/Services
 
-#### [MODIFY] [LimelightWaitStartBlueP3.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/LimelightWaitStartBlueP3.java)
-- Add `point4Pose` and `path4Chain`, `path5Chain`.
-- Update `autoRoutine()` to include shooting at `point4` and raising the flower during the final park path.
+#### [MODIFY] [VisionService.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/Services/VisionService.java)
+- Revert `init()` and `update()` to use hardcoded pipeline `2`, removing `pipelineIndex` and `setPipelineIndex()`.
+
+### NewTeleOp
+
+#### [MODIFY] [TeleOpMainBlue.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainBlue.java)
+- Remove `vision.setPipelineIndex()`.
+- Revert manual mode `else` block to simply set `robot.launchMotor.setVelocity(1165.0);`. Remove `manualTargetTPS`.
+
+#### [MODIFY] [TeleOpMainRed.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainRed.java)
+- Remove `vision.setPipelineIndex()`.
+- Revert manual mode `else` block to simply set `robot.launchMotor.setVelocity(1165.0);`. Remove `manualTargetTPS`.
 
 ## Verification Plan
 

@@ -57,6 +57,7 @@ public class TeleOpMainBlue extends LinearOpMode {
         robot.init(hardwareMap);
         vision.init(hardwareMap);
         vision.reset();
+        vision.setPipelineIndex(2);
         vision.setGoalTagIds(44, 43, 42, 38, 39, 40); // Blue 6 goal tag IDs (45 and 41 filtered out)
         shooter.setIsBlue(true);
         robot.launchMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(500, 3, 0, 4));
@@ -121,7 +122,7 @@ public class TeleOpMainBlue extends LinearOpMode {
             follower.setTeleOpDrive(axial, lateral, turn, true);
 
             // Shooter modes (GP2)
-            if (gamepad2.dpad_up && !prevG2DpadUp) autoShooter =!autoShooter;
+            if (gamepad2.dpad_up && !prevG2DpadUp) autoShooter = !autoShooter;
             prevG2DpadUp = gamepad2.dpad_up;
 
             if (gamepad2.dpad_left && !prevG2DpadLeft) autoSpinArmed = !autoSpinArmed;
@@ -140,8 +141,7 @@ public class TeleOpMainBlue extends LinearOpMode {
                     robot.launchMotor.setPower(0);
                 }
             } else {
-                // Manual presets removed as per new specs
-                robot.launchMotor.setVelocity(1165.0);
+                robot.launchMotor.setVelocity(1142.0);
             }
 
             // Subsystems
