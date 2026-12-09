@@ -45,14 +45,14 @@ public class Tip2P1 extends LinearOpMode {
     private DistanceSensor rangeSensor;
 
     private final double shooter_Vel = 1145.0;
-    private final double shooter_Vel_2 =1155.0;
+    private final double shooter_Vel_2 = 1155.0;
 
     public static double startX = 54.8604;
     public static double startY = 8.6331;
     public static double startRotation = 90;
 
     public static double path1X = 14;
-    public static double path1Y = 45;
+    public static double path1Y = 44.8;
     public static double path1Rotation = 158;
 
     public static double point2Control1X = 31.4384;
@@ -71,13 +71,21 @@ public class Tip2P1 extends LinearOpMode {
     public static double point4Y = 120;
     public static double point4Rotation = 100;
 
-    public static double point5X = 40.7;
-    public static double point5Y = 132;
+    public static double point5X = 40.3;
+    public static double point5Y = 131;
     public static double point5Rotation = 73;
 
     public static double point6X = 33.5318;
     public static double point6Y = 129.346;
     public static double point6Rotation = 310;
+
+    public static double point7Control1X = 51.44;
+    public static double point7Control1Y = 111.2;
+    public static double point7Control1Rotation = 0;
+
+    public static double point7Control2X = 38.02;
+    public static double point7Control2Y = 113;
+    public static double point7Control2Rotation = 0;
 
     public static double point7X = 16;
     public static double point7Y = 100;
@@ -91,6 +99,8 @@ public class Tip2P1 extends LinearOpMode {
     private final Pose point4Pose = new Pose(point4X, point4Y, Math.toRadians(point4Rotation));
     private final Pose point5Pose = new Pose(point5X, point5Y, Math.toRadians(point5Rotation));
     private final Pose point6Pose = new Pose(point6X, point6Y, Math.toRadians(point6Rotation));
+    private final Pose point7Control1 = new Pose(point7Control1X, point7Control1Y, Math.toRadians(point7Control1Rotation));
+    private final Pose point7Control2 = new Pose(point7Control2X, point7Control2Y, Math.toRadians(point7Control2Rotation));
     private final Pose point7Pose = new Pose(point7X, point7Y, Math.toRadians(point7Rotation));
 
     private PathChain path1Chain, path2Chain, path3Chain, path4Chain, path5Chain, path6Chain, path7Chain;
@@ -132,7 +142,7 @@ public class Tip2P1 extends LinearOpMode {
                 .setGlobalDeceleration()
                 .build();
         path7Chain = follower.pathBuilder()
-                .addPath(new BezierLine(point6Pose, point7Pose))
+                .addPath(new BezierCurve(point6Pose, point7Control1, point7Control2, point7Pose))
                 .setLinearHeadingInterpolation(point6Pose.getHeading(), point7Pose.getHeading())
                 .setGlobalDeceleration()
                 .build();
