@@ -319,6 +319,7 @@ public class Tip1RedP2 extends LinearOpMode {
         vision = VisionService.getInstance();
         vision.init(hardwareMap);
         vision.reset();
+        vision.setPipelineIndex(3);
         vision.setVisionEnabled(true);
         vision.setGoalTagIds(30, 31, 32, 33);
 
