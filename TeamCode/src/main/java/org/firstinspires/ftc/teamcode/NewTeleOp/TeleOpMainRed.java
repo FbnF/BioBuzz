@@ -136,7 +136,7 @@ public class TeleOpMainRed extends LinearOpMode {
             if (autoShooter) {
                 if (autoSpinArmed) {
                     targetTPS = shooter.calculateVelocity(vision.getDistance(), vision.isTargetVisible(), vision.isCurrentlySeeing());
-                    robot.launchMotor.setVelocity(targetTPS);
+                    robot.launchMotor.setVelocity(targetTPS);//targetTPS
                 } else {
                     robot.launchMotor.setPower(0);
                 }

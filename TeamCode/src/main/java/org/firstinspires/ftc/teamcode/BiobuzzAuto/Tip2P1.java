@@ -71,7 +71,7 @@ public class Tip2P1 extends LinearOpMode {
     public static double point4Y = 120;
     public static double point4Rotation = 100;
 
-    public static double point5X = 41.2;
+    public static double point5X = 40.7;
     public static double point5Y = 132;
     public static double point5Rotation = 73;
 
