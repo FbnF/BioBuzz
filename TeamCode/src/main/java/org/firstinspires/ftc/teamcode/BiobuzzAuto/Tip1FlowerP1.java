@@ -51,8 +51,8 @@ public class Tip1FlowerP1 extends LinearOpMode {
     public static double startRotation = 90;
 
     public static double path1X = 14;
-    public static double path1Y = 45;
-    public static double path1Rotation = 158;
+    public static double path1Y = 44.5;
+    public static double path1Rotation = 156;
 
     public static double point2X = 16;
     public static double point2Y = 100;
@@ -124,12 +124,16 @@ public class Tip1FlowerP1 extends LinearOpMode {
                         instant(() -> flowerServo.setPower(1.0)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS))
                 ),
-                follow(follower, path2Chain, true), //park
-                instant(() -> { //turn stuff off
+                follow(follower, path2Chain, true),
+                instant(() -> {
+                    feed.setPower(0);
+                    blockServo.setPosition(0.26);
+                    shooter.setVelocity(0);
                     intake.setPower(0);
                     sideServo.setPower(0);
                     intakeHelper.setPower(0);
                     flowerServo.setPower(0);
+                    frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
                 })
 
 
