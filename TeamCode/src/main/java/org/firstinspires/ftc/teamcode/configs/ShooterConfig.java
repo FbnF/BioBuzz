@@ -65,7 +65,7 @@ public final class ShooterConfig {
             70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0
     };
     public static double[] TPS_AT_DIST_GROUP_A = new double[] {
-            1142.0, 1142.0, 1150.0, 1155.0, 1175.0, 1185.0, 1185.0
+            1142.0, 1142.0, 1150.0, 1160.0, 1175.0, 1185.0, 1185.0
     };
     public static double[] MIN_ANGLE_GROUP_A = new double[] {
             -0.5, 0.2, -0.5, -1.2, 0.2, -0.5, 0.2
@@ -85,7 +85,7 @@ public final class ShooterConfig {
             70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0
     };
     public static double[] TPS_AT_DIST_GROUP_B = new double[] {
-            1142.0, 1142.0, 1150.0, 1155.0, 1175.0, 1185.0, 1185.0
+            1142.0, 1142.0, 1150.0, 1160.0, 1175.0, 1185.0, 1185.0
     };
     public static double[] MIN_ANGLE_GROUP_B = new double[] {
             -0.5, 0.2, -1.2, 0.2, -1.2, 0.2, 0.2
