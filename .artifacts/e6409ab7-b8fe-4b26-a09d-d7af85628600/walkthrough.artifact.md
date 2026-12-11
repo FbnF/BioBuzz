@@ -1,15 +1,26 @@
-# Walkthrough - Conditional Gamepad 1 Manual Shooter Presets
+# Walkthrough - Create IndividualSystemsTest OpMode
 
-Added conditional Gamepad 1 manual shooter speed presets active only when Gamepad 2 enables Manual Mode (`autoShooter == false`) in both `TeleOpMainBlue.java` and `TeleOpMainRed.java`.
+Created **`IndividualSystemsTest.java`** (`IndividualSystemsTest`) under package `org.firstinspires.ftc.teamcode.NewTeleOp` to verify all hardware components individually after a Control Hub replacement.
 
 ## Changes
 
 ### NewTeleOp
-- **[TeleOpMainBlue.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainBlue.java) & [TeleOpMainRed.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainRed.java):**
-  - When Gamepad 2 toggles Manual Mode ON (`autoShooter = false`), Gamepad 1 controls become active:
-    - **Gamepad 1 D-Pad Up:** Sets flywheel target speed to **`1165.0` TPS**.
-    - **Gamepad 1 D-Pad Down:** Sets flywheel target speed to **`1142.0` TPS**.
-    - Defaults to `1165.0` TPS if neither is pressed.
+
+#### [IndividualSystemsTest.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/IndividualSystemsTest.java)
+- Configured Driver Station name **`"IndividualSystemsTest"`** (`@TeleOp(name = "IndividualSystemsTest", group = "Diagnostics")`).
+- **Gamepad 1 Controls:**
+  - Left/Right Sticks: Drivetrain test.
+  - **A / B:** Run `intakeMotor` forward / reverse.
+  - **X / Y:** Run `intakeHelper` forward / reverse.
+  - **Left / Right Bumper:** Run `sideServo` forward / reverse.
+- **Gamepad 2 Controls:**
+  - **A Button (Toggle):** Move `frontServo` between init (`0.06`) and flower (`0.60`) positions.
+  - **B / X:** Run `flowerServo` forward / reverse.
+  - **Y Button:** Run `feedServo` forward.
+  - **Left Trigger (>0.5):** Open `blockServo` (`0.38`), else closed (`0.26`).
+  - **Right Trigger (>0.5):** Run `launchMotor` at test velocity (`1145.0` TPS).
+- **Telemetry:** Real-time feedback for all motors, servos, and distance sensors.
+- **Style:** Zero comments.
 
 ## Verification Results
 

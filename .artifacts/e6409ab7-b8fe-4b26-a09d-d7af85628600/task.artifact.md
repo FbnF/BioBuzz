@@ -1,8 +1,6 @@
-# Task List - Revert Limelight Pipeline and Manual Mode Changes
+# Task List - Create IndividualSystemsTest OpMode
 
-- [ ] Create implementation plan (done)
-- [ ] Revert VisionService.java (pipeline 2 hardcoded)
-- [ ] Revert TeleOpMainBlue.java (remove pipeline index, revert manual mode to fixed 1165 TPS)
-- [ ] Revert TeleOpMainRed.java (remove pipeline index, revert manual mode to fixed 1165 TPS)
-- [ ] Verify build with gradle build
-- [ ] Create walkthrough artifact
+- [x] Create implementation plan
+- [x] Create IndividualSystemsTest.java under NewTeleOp package
+- [x] Verify build with gradle build
+- [x] Create walkthrough artifact
