@@ -140,7 +140,7 @@ public final class ShooterConfig {
 
     // Front Servo Positional Torque Positions
     public static double FRONT_SERVO_INIT_POS = 0.03;
-    public static double FRONT_SERVO_FLOWER_POS = 0.30;
+    public static double FRONT_SERVO_FLOWER_POS = 0.32;
 
     // Intake Helper Powers
     public static double INTAKE_HELPER_INTAKE_POWER = -1.0;
