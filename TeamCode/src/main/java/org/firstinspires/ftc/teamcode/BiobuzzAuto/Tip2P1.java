@@ -52,7 +52,7 @@ public class Tip2P1 extends LinearOpMode {
     public static double startRotation = 90;
 
     public static double path1X = 13.5;
-    public static double path1Y = 44.8;
+    public static double path1Y = 44;
     public static double path1Rotation = 158;
 
     public static double point2Control1X = 31.4384;
@@ -71,8 +71,8 @@ public class Tip2P1 extends LinearOpMode {
     public static double point4Y = 120;
     public static double point4Rotation = 100;
 
-    public static double point5X = 40.3;
-    public static double point5Y = 131.5;
+    public static double point5X = 42.5;
+    public static double point5Y = 132.5;
     public static double point5Rotation = 73;
 
     public static double point6X = 33.5318;
