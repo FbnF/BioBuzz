@@ -44,8 +44,8 @@ public class Tip1P1 extends LinearOpMode {
     private Servo blockServo;
     private DistanceSensor rangeSensor;
 
-    private final double shooter_Vel = 1165.0;
-    private final double shooter_Vel_2 = 1175.0;
+    private final double shooter_Vel = 1145.0;
+    private final double shooter_Vel_2 = 1155.0;
 
     public static double startX = 54.8604;
     public static double startY = 8.6331;

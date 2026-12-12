@@ -139,8 +139,8 @@ public final class ShooterConfig {
     public static double BLUE_ALIGN_FAR_OFFSET = 1.0;
 
     // Front Servo Positional Torque Positions
-    public static double FRONT_SERVO_INIT_POS = 0.06;
-    public static double FRONT_SERVO_FLOWER_POS = 0.65;
+    public static double FRONT_SERVO_INIT_POS = 0.03;
+    public static double FRONT_SERVO_FLOWER_POS = 0.30;
 
     // Intake Helper Powers
     public static double INTAKE_HELPER_INTAKE_POWER = -1.0;

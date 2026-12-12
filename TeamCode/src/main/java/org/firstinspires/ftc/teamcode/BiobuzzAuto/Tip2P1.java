@@ -205,9 +205,7 @@ public class Tip2P1 extends LinearOpMode {
                         instant(() -> shooter.setVelocity(shooter_Vel_2)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS)),
-                        instant(() -> flowerServo.setPower(0.0))
+                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER))
                 ),
                 combinedShootLogic(shooter_Vel_2), // shoot collected
                 follow(follower, path3Chain, true), //weird movements
@@ -239,9 +237,7 @@ public class Tip2P1 extends LinearOpMode {
                         instant(() -> shooter.setVelocity(shooter_Vel_2)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS)),
-                        instant(() -> flowerServo.setPower(0.0))
+                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER))
                 ),
                 combinedShootLogic(shooter_Vel_2), //shoot collected
                 follow(follower, path7Chain, true),// park

@@ -254,9 +254,7 @@ public class Tip1BlueP2 extends LinearOpMode {
                         instant(() -> blockServo.setPosition(0.26)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS)),
-                        instant(() -> flowerServo.setPower(0.0))
+                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER))
                 ),
                 combinedShootLogic(),
                 parallel(
