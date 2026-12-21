@@ -219,21 +219,16 @@ public class TeleOpMainRed extends LinearOpMode {
             double frontPos = frontServoDown ? ShooterConfig.FRONT_SERVO_FLOWER_POS : ShooterConfig.FRONT_SERVO_INIT_POS;
             robot.frontServo.setPosition(frontPos);
 
-            // Sync intakeHelper and flowerServo (flowerServo runs opposite to intakeHelper only when down and intaking)
-            double helperPower = 0.0;
+            // Sync intakeHelper and flowerServo
+            double helperPos = ShooterConfig.INTAKE_HELPER_INIT_POS;
             double flowerPower = 0.0;
-            if (isEjecting || currentIntakePower > 0.0) {
-                helperPower = ShooterConfig.INTAKE_HELPER_INTAKE_POWER;
+            if (isEjecting || currentIntakePower != 0.0) {
+                helperPos = ShooterConfig.INTAKE_HELPER_INTAKE_POS;
                 if (frontServoDown) {
-                    flowerPower = -helperPower;
-                }
-            } else if (currentIntakePower < 0.0) {
-                helperPower = ShooterConfig.INTAKE_HELPER_REVERSE_POWER;
-                if (frontServoDown) {
-                    flowerPower = -helperPower;
+                    flowerPower = -1.0;
                 }
             }
-            robot.intakeHelper.setPower(helperPower);
+            robot.intakeHelper.setPosition(helperPos);
             robot.flowerServo.setPower(flowerPower);
 
             // Sync blockServo with cam-jet (feedServo)

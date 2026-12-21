@@ -1,6 +1,6 @@
-# Task List - Create IndividualSystemsTest OpMode
+# Task List - Remove INTAKE_HELPER_INTAKE_POWER and Standardize Servo Position Calls
 
 - [x] Create implementation plan
-- [x] Create IndividualSystemsTest.java under NewTeleOp package
-- [x] Verify build with gradle build
-- [x] Create walkthrough artifact
+- [/] Remove INTAKE_HELPER_INTAKE_POWER from ShooterConfig.java and update all auto OpModes to use intakeHelper.setPosition(...)
+- [ ] Verify build with gradle build
+- [ ] Create walkthrough artifact

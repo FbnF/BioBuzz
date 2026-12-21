@@ -1,26 +1,19 @@
-# Walkthrough - Create IndividualSystemsTest OpMode
+# Walkthrough - Convert intakeHelper to Positional Servo & Reverse flowerServo
 
-Created **`IndividualSystemsTest.java`** (`IndividualSystemsTest`) under package `org.firstinspires.ftc.teamcode.NewTeleOp` to verify all hardware components individually after a Control Hub replacement.
+Converted `intakeHelper` from a continuous rotation servo (`CRServo`) to a positional servo (`Servo`) and reversed `flowerServo` direction.
 
 ## Changes
 
-### NewTeleOp
+### configs & Services
+- **[ShooterConfig.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/configs/ShooterConfig.java):** Added positional constants `INTAKE_HELPER_INIT_POS = 0.5` and `INTAKE_HELPER_INTAKE_POS = 0.6`.
+- **[RobotHardware.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/Services/RobotHardware.java):** Converted `intakeHelper` to `Servo`, mapped via `Servo.class`, and initialized to `0.5`.
 
-#### [IndividualSystemsTest.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/IndividualSystemsTest.java)
-- Configured Driver Station name **`"IndividualSystemsTest"`** (`@TeleOp(name = "IndividualSystemsTest", group = "Diagnostics")`).
-- **Gamepad 1 Controls:**
-  - Left/Right Sticks: Drivetrain test.
-  - **A / B:** Run `intakeMotor` forward / reverse.
-  - **X / Y:** Run `intakeHelper` forward / reverse.
-  - **Left / Right Bumper:** Run `sideServo` forward / reverse.
-- **Gamepad 2 Controls:**
-  - **A Button (Toggle):** Move `frontServo` between init (`0.06`) and flower (`0.60`) positions.
-  - **B / X:** Run `flowerServo` forward / reverse.
-  - **Y Button:** Run `feedServo` forward.
-  - **Left Trigger (>0.5):** Open `blockServo` (`0.38`), else closed (`0.26`).
-  - **Right Trigger (>0.5):** Run `launchMotor` at test velocity (`1145.0` TPS).
-- **Telemetry:** Real-time feedback for all motors, servos, and distance sensors.
-- **Style:** Zero comments.
+### TeleOp, Diagnostics & Auto
+- **TeleOp (`TeleOpMainBlue`, `TeleOpMainRed`, `SystemsTest`, `IndividualSystemsTest`):**
+  - Updated `intakeHelper` to use `setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)` (`0.6`) when active and `INIT_POS` (`0.5`) when idle.
+  - Reversed `flowerServo` direction (`flowerServo.setPower(-1.0)`) when intaking with frontServo down.
+- **Autonomous OpModes (`ShootStart28P1`, `Tip1BlueP2`, `Tip1RedP2`, `Tip1P1`, `Tip2P1`, `Tip1FlowerP1`, `initiService`):**
+  - Updated all `intakeHelper` commands to use positional `setPosition(...)`.
 
 ## Verification Results
 

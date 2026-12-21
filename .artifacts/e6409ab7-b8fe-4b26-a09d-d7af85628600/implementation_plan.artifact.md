@@ -1,22 +1,24 @@
-# Implementation Plan - Create IndividualSystemsTest OpMode for Control Hub Verification
+# Implementation Plan - Remove INTAKE_HELPER_INTAKE_POWER and Standardize Servo Position Calls
 
-Create a comprehensive diagnostic TeleOp OpMode (`IndividualSystemsTest.java`) under package `org.firstinspires.ftc.teamcode.NewTeleOp` to test every moving component and actuator on the robot individually and separately across both controllers following a Control Hub replacement.
+Remove the obsolete `INTAKE_HELPER_INTAKE_POWER` constant from `ShooterConfig.java`, and update all active autonomous OpModes (`Tip1BlueP2`, `Tip1RedP2`, `Tip1P1`, `Tip2P1`, `Tip1FlowerP1`, `ShootStart28P1`) to use `intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)` and `intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS)` instead of `setPower(...)`.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **OpMode Name:** `IndividualSystemsTest` (`@TeleOp(name = "IndividualSystemsTest", group = "Diagnostics")`).
-> - **Individual Component Mapping:**
->   - **Gamepad 1:** Drivetrain (Sticks), Intake Motor (`intakeMotor`), Intake Helper (`intakeHelper`), Side Transfer Servo (`sideServo`).
->   - **Gamepad 2:** Shooter Motor (`launchMotor`), Feed Servo (`feedServo`), Block Servo (`blockServo`), Flower Torque Servo (`frontServo` up/down), Flower Intake Servo (`flowerServo`).
-> - **Code Style:** Clean FTC Java implementation with zero comments.
+> - **Positional Servo Standard:** `intakeHelper` is a `Servo`, so all auto routines will use `.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)` (`0.75`) and `.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS)` (`0.4`).
+> - **Code Style:** Zero comments.
 
 ## Proposed Changes
 
-### NewTeleOp
+### configs
 
-#### [NEW] [IndividualSystemsTest.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/IndividualSystemsTest.java)
-- Implement `IndividualSystemsTest` providing isolated manual buttons for every motor and servo on the robot, plus telemetry diagnostics.
+#### [MODIFY] [ShooterConfig.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/configs/ShooterConfig.java)
+- Remove `INTAKE_HELPER_INTAKE_POWER`.
+
+### BiobuzzAuto
+
+#### [MODIFY] Active Auto OpModes (`Tip1BlueP2`, `Tip1RedP2`, `Tip1P1`, `Tip2P1`, `Tip1FlowerP1`, `ShootStart28P1`)
+- Replace `intakeHelper.setPower(...)` with `intakeHelper.setPosition(...)`.
 
 ## Verification Plan
 

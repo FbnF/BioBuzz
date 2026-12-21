@@ -142,7 +142,8 @@ public final class ShooterConfig {
     public static double FRONT_SERVO_INIT_POS = 0.03;
     public static double FRONT_SERVO_FLOWER_POS = 0.32;
 
-    // Intake Helper Powers
-    public static double INTAKE_HELPER_INTAKE_POWER = -1.0;
-    public static double INTAKE_HELPER_REVERSE_POWER = 1.0;
+    // Intake Helper Positional Positions
+    public static double INTAKE_HELPER_INIT_POS = 0.4;
+    public static double INTAKE_HELPER_INTAKE_POS = 0.75;
+    public static double INTAKE_HELPER_INTAKE_POWER = 0.75;
 }

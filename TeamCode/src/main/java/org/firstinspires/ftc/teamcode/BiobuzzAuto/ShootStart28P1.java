@@ -37,7 +37,7 @@ public class ShootStart28P1 extends LinearOpMode {
     private DcMotorEx shooter;
     private CRServo feed;
     private CRServo sideServo;
-    private CRServo intakeHelper;
+    private Servo intakeHelper;
     private CRServo flowerServo;
     private Servo frontServo;
     private Servo blockServo;
@@ -79,9 +79,9 @@ public class ShootStart28P1 extends LinearOpMode {
                         instant(() -> blockServo.setPosition(0.38)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> intakeHelper.setPower(ShooterConfig.INTAKE_HELPER_INTAKE_POWER)),
+                        instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS)),
-                        instant(() -> flowerServo.setPower(1.0))
+                        instant(() -> flowerServo.setPower(-1.0))
                 ),
                 waitMs(4000),
                 instant(() -> {
@@ -90,7 +90,7 @@ public class ShootStart28P1 extends LinearOpMode {
                     shooter.setVelocity(0);
                     intake.setPower(0);
                     sideServo.setPower(0);
-                    intakeHelper.setPower(0);
+                    intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS);
                     flowerServo.setPower(0);
                     frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
                 })
@@ -108,7 +108,7 @@ public class ShootStart28P1 extends LinearOpMode {
                     shooter.setVelocity(0);
                     intake.setPower(0);
                     sideServo.setPower(0);
-                    intakeHelper.setPower(0);
+                    intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS);
                     flowerServo.setPower(0);
                     frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
                 })
@@ -122,7 +122,7 @@ public class ShootStart28P1 extends LinearOpMode {
         shooter = (DcMotorEx) hardwareMap.get(DcMotor.class, HardwareConfig.SHOOTER_MOTOR);
         feed = hardwareMap.get(CRServo.class, HardwareConfig.FEED_SERVO);
         sideServo = hardwareMap.get(CRServo.class, HardwareConfig.SIDE_SERVO);
-        intakeHelper = hardwareMap.get(CRServo.class, HardwareConfig.INTAKE_HELPER);
+        intakeHelper = hardwareMap.get(Servo.class, HardwareConfig.INTAKE_HELPER);
         flowerServo = hardwareMap.get(CRServo.class, HardwareConfig.FLOWER_SERVO);
         frontServo = hardwareMap.get(Servo.class, HardwareConfig.FRONT_SERVO);
         blockServo = hardwareMap.get(Servo.class, HardwareConfig.BLOCK_SERVO);
@@ -135,7 +135,7 @@ public class ShootStart28P1 extends LinearOpMode {
 
         blockServo.setPosition(0.26);
         frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
-        intakeHelper.setPower(0.0);
+        intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS);
         flowerServo.setPower(0.0);
 
         Scheduler.reset();

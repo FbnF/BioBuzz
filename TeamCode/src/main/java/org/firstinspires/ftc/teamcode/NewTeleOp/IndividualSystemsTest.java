@@ -64,13 +64,13 @@ public class IndividualSystemsTest extends LinearOpMode {
             }
             robot.intakeMotor.setPower(intakePower);
 
-            double intakeHelperPower = 0.0;
+            double intakeHelperPos = ShooterConfig.INTAKE_HELPER_INIT_POS;
             if (gamepad1.x) {
-                intakeHelperPower = 1.0;
+                intakeHelperPos = ShooterConfig.INTAKE_HELPER_INTAKE_POS;
             } else if (gamepad1.y) {
-                intakeHelperPower = -1.0;
+                intakeHelperPos = ShooterConfig.INTAKE_HELPER_INIT_POS;
             }
-            robot.intakeHelper.setPower(intakeHelperPower);
+            robot.intakeHelper.setPosition(intakeHelperPos);
 
             double sideServoPower = 0.0;
             if (gamepad1.left_bumper) {
@@ -116,7 +116,7 @@ public class IndividualSystemsTest extends LinearOpMode {
 
             telemetry.addLine("=== INDIVIDUAL SYSTEMS TEST ===");
             telemetry.addData("Intake Motor Power", intakePower);
-            telemetry.addData("Intake Helper Power", intakeHelperPower);
+            telemetry.addData("Intake Helper Position", intakeHelperPos);
             telemetry.addData("Side Servo Power", sideServoPower);
             telemetry.addData("Flower Servo Power", flowerPower);
             telemetry.addData("Front Servo Position", frontPos);
@@ -132,7 +132,7 @@ public class IndividualSystemsTest extends LinearOpMode {
         robot.intakeMotor.setPower(0);
         robot.feedServo.setPower(0);
         robot.sideServo.setPower(0);
-        robot.intakeHelper.setPower(0);
+        robot.intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS);
         robot.flowerServo.setPower(0);
     }
 }
