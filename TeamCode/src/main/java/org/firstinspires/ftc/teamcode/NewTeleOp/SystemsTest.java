@@ -179,7 +179,7 @@ public class SystemsTest extends LinearOpMode {
 
             // Sync intakeHelper and flowerServo
             double helperPos = intakeOn ? ShooterConfig.INTAKE_HELPER_INTAKE_POS : ShooterConfig.INTAKE_HELPER_INIT_POS;
-            double flowerPower = intakeOn ? 1.0 : 0.0;
+            double flowerPower = intakeOn ? -1.0 : 0.0;
             robot.intakeHelper.setPosition(helperPos);
             robot.flowerServo.setPower(flowerPower);
 

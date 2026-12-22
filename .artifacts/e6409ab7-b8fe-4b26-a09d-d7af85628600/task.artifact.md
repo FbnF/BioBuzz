@@ -1,6 +1,7 @@
-# Task List - Remove INTAKE_HELPER_INTAKE_POWER and Standardize Servo Position Calls
+# Task List - Add Wall Position for intakeHelper
 
 - [x] Create implementation plan
-- [/] Remove INTAKE_HELPER_INTAKE_POWER from ShooterConfig.java and update all auto OpModes to use intakeHelper.setPosition(...)
-- [ ] Verify build with gradle build
-- [ ] Create walkthrough artifact
+- [x] Update ShooterConfig.java with INTAKE_HELPER_WALL_POS = 0.85
+- [x] Update TeleOpMainBlue.java and TeleOpMainRed.java (GP1 right_trigger > 0.5 override)
+- [x] Verify build with gradle build
+- [x] Create walkthrough artifact

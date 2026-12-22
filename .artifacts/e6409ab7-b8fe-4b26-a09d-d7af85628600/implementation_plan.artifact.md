@@ -1,11 +1,12 @@
-# Implementation Plan - Remove INTAKE_HELPER_INTAKE_POWER and Standardize Servo Position Calls
+# Implementation Plan - Add Wall Position for intakeHelper (Gamepad 1 Right Trigger)
 
-Remove the obsolete `INTAKE_HELPER_INTAKE_POWER` constant from `ShooterConfig.java`, and update all active autonomous OpModes (`Tip1BlueP2`, `Tip1RedP2`, `Tip1P1`, `Tip2P1`, `Tip1FlowerP1`, `ShootStart28P1`) to use `intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)` and `intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS)` instead of `setPower(...)`.
+Add a new wall/retract position (`0.85`) for `intakeHelper` to prevent interference when intaking flat against a wall, controlled by Gamepad 1 Right Trigger (`gamepad1.right_trigger > 0.5`) in both `TeleOpMainBlue` and `TeleOpMainRed`.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Positional Servo Standard:** `intakeHelper` is a `Servo`, so all auto routines will use `.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)` (`0.75`) and `.setPosition(ShooterConfig.INTAKE_HELPER_INIT_POS)` (`0.4`).
+> - **Universal Variable:** `INTAKE_HELPER_WALL_POS = 0.85;` added to `ShooterConfig.java`.
+> - **Controller Activation:** Gamepad 1 Right Trigger (`> 0.5`) sets `intakeHelper` to `0.85` (`INTAKE_HELPER_WALL_POS`) in both TeleOp modes.
 > - **Code Style:** Zero comments.
 
 ## Proposed Changes
@@ -13,12 +14,15 @@ Remove the obsolete `INTAKE_HELPER_INTAKE_POWER` constant from `ShooterConfig.ja
 ### configs
 
 #### [MODIFY] [ShooterConfig.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/configs/ShooterConfig.java)
-- Remove `INTAKE_HELPER_INTAKE_POWER`.
+- Add `public static double INTAKE_HELPER_WALL_POS = 0.85;`.
 
-### BiobuzzAuto
+### NewTeleOp
 
-#### [MODIFY] Active Auto OpModes (`Tip1BlueP2`, `Tip1RedP2`, `Tip1P1`, `Tip2P1`, `Tip1FlowerP1`, `ShootStart28P1`)
-- Replace `intakeHelper.setPower(...)` with `intakeHelper.setPosition(...)`.
+#### [MODIFY] [TeleOpMainBlue.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainBlue.java)
+- If `gamepad1.right_trigger > 0.5`, set `helperPos = ShooterConfig.INTAKE_HELPER_WALL_POS`.
+
+#### [MODIFY] [TeleOpMainRed.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainRed.java)
+- If `gamepad1.right_trigger > 0.5`, set `helperPos = ShooterConfig.INTAKE_HELPER_WALL_POS`.
 
 ## Verification Plan
 

@@ -1,19 +1,14 @@
-# Walkthrough - Convert intakeHelper to Positional Servo & Reverse flowerServo
+# Walkthrough - Add Wall Position for intakeHelper
 
-Converted `intakeHelper` from a continuous rotation servo (`CRServo`) to a positional servo (`Servo`) and reversed `flowerServo` direction.
+Added a wall/retract position for `intakeHelper` to prevent interference when intaking flat against a wall.
 
 ## Changes
 
-### configs & Services
-- **[ShooterConfig.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/configs/ShooterConfig.java):** Added positional constants `INTAKE_HELPER_INIT_POS = 0.5` and `INTAKE_HELPER_INTAKE_POS = 0.6`.
-- **[RobotHardware.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/Services/RobotHardware.java):** Converted `intakeHelper` to `Servo`, mapped via `Servo.class`, and initialized to `0.5`.
-
-### TeleOp, Diagnostics & Auto
-- **TeleOp (`TeleOpMainBlue`, `TeleOpMainRed`, `SystemsTest`, `IndividualSystemsTest`):**
-  - Updated `intakeHelper` to use `setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)` (`0.6`) when active and `INIT_POS` (`0.5`) when idle.
-  - Reversed `flowerServo` direction (`flowerServo.setPower(-1.0)`) when intaking with frontServo down.
-- **Autonomous OpModes (`ShootStart28P1`, `Tip1BlueP2`, `Tip1RedP2`, `Tip1P1`, `Tip2P1`, `Tip1FlowerP1`, `initiService`):**
-  - Updated all `intakeHelper` commands to use positional `setPosition(...)`.
+### configs & TeleOp
+- **[ShooterConfig.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/configs/ShooterConfig.java):** Added `INTAKE_HELPER_WALL_POS = 0.85`.
+- **[TeleOpMainBlue.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainBlue.java) & [TeleOpMainRed.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainRed.java):**
+  - Holding Gamepad 1 Right Trigger (`gamepad1.right_trigger > 0.5`) overrides normal intake positioning and sets `intakeHelper` to `0.85` (`ShooterConfig.INTAKE_HELPER_WALL_POS`).
+- **Style:** Zero comments.
 
 ## Verification Results
 

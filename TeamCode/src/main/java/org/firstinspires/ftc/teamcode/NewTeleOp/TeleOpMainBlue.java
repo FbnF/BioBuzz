@@ -224,9 +224,10 @@ public class TeleOpMainBlue extends LinearOpMode {
             double flowerPower = 0.0;
             if (isEjecting || currentIntakePower != 0.0) {
                 helperPos = ShooterConfig.INTAKE_HELPER_INTAKE_POS;
-                if (frontServoDown) {
-                    flowerPower = -1.0;
-                }
+                flowerPower = -1.0;
+            }
+            if (gamepad1.right_trigger > 0.5) {
+                helperPos = ShooterConfig.INTAKE_HELPER_WALL_POS;
             }
             robot.intakeHelper.setPosition(helperPos);
             robot.flowerServo.setPower(flowerPower);
