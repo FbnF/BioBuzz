@@ -1,28 +1,20 @@
-# Implementation Plan - Add Wall Position for intakeHelper (Gamepad 1 Right Trigger)
+# Implementation Plan - Keep Flower Down During Transit and Only Raise Upon Reaching Shoot Positions (Point 4 & Point 6) in Tip2P1
 
-Add a new wall/retract position (`0.85`) for `intakeHelper` to prevent interference when intaking flat against a wall, controlled by Gamepad 1 Right Trigger (`gamepad1.right_trigger > 0.5`) in both `TeleOpMainBlue` and `TeleOpMainRed`.
+Update `Tip2P1.java` (`2F28P1`) so that the flower (`frontServo`) remains down (`FRONT_SERVO_FLOWER_POS`) during all path transits, and is **only put up** once the robot actually reaches the shooting positions (Point 4 and Point 6) via `combinedShootLogic()`.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Universal Variable:** `INTAKE_HELPER_WALL_POS = 0.85;` added to `ShooterConfig.java`.
-> - **Controller Activation:** Gamepad 1 Right Trigger (`> 0.5`) sets `intakeHelper` to `0.85` (`INTAKE_HELPER_WALL_POS`) in both TeleOp modes.
+> - **No Transit Raising:** The flower stays down during transit paths (such as `path2Chain` and `path6Chain`), preventing it from going up while driving.
+> - **Arrival Raising:** `frontServo` is raised to `FRONT_SERVO_UP_POS` (`0.1`) exclusively when arriving at the shooting positions (Point 4 and Point 6) inside `combinedShootLogic()`.
 > - **Code Style:** Zero comments.
 
 ## Proposed Changes
 
-### configs
+### BiobuzzAuto
 
-#### [MODIFY] [ShooterConfig.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/configs/ShooterConfig.java)
-- Add `public static double INTAKE_HELPER_WALL_POS = 0.85;`.
-
-### NewTeleOp
-
-#### [MODIFY] [TeleOpMainBlue.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainBlue.java)
-- If `gamepad1.right_trigger > 0.5`, set `helperPos = ShooterConfig.INTAKE_HELPER_WALL_POS`.
-
-#### [MODIFY] [TeleOpMainRed.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/NewTeleOp/TeleOpMainRed.java)
-- If `gamepad1.right_trigger > 0.5`, set `helperPos = ShooterConfig.INTAKE_HELPER_WALL_POS`.
+#### [MODIFY] [Tip2P1.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/Tip2P1.java)
+- Remove any premature `frontServo` up positioning during intaking waits or transits, ensuring `frontServo` stays at `FRONT_SERVO_FLOWER_POS` until `combinedShootLogic()` runs upon reaching the shoot pose.
 
 ## Verification Plan
 

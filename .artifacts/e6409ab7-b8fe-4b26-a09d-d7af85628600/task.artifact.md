@@ -1,7 +1,6 @@
-# Task List - Add Wall Position for intakeHelper
+# Task List - Keep Flower Down During Transit in Tip2P1
 
 - [x] Create implementation plan
-- [x] Update ShooterConfig.java with INTAKE_HELPER_WALL_POS = 0.85
-- [x] Update TeleOpMainBlue.java and TeleOpMainRed.java (GP1 right_trigger > 0.5 override)
+- [x] Update Tip2P1.java (keep flower down during transit, raise only upon reaching shoot positions in combinedShootLogic)
 - [x] Verify build with gradle build
 - [x] Create walkthrough artifact

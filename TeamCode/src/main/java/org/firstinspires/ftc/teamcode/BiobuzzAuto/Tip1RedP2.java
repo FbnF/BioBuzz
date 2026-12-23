@@ -227,7 +227,7 @@ public class Tip1RedP2 extends LinearOpMode {
                         instant(() -> flowerServo.setPower(-1.0))
                 ),
                 parallel(
-                        follow(follower, path3Chain, true).raceWith(waitMs(1500)),
+                        follow(follower, path3Chain, true).raceWith(waitMs(1000)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
@@ -235,7 +235,7 @@ public class Tip1RedP2 extends LinearOpMode {
                         instant(() -> flowerServo.setPower(-1.0))
                 ),
                 parallel(
-                        waitMs(1500),
+                        waitMs(1000),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),

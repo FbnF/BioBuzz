@@ -48,6 +48,8 @@ public class TeleOpMainBlue extends LinearOpMode {
     private boolean frontServoDown = false;
 
     private boolean isEjecting = false;
+    private boolean intakeHelperWallMode = false;
+    private boolean prevG1RT = false;
     private long ejectStartNs = 0;
     private double currentIntakePower = 0;
     private double currentOffset = ShooterConfig.BLUE_ALIGN_OFFSET;
@@ -216,17 +218,23 @@ public class TeleOpMainBlue extends LinearOpMode {
             }
             prevG2A = aPressed;
 
-            double frontPos = frontServoDown ? ShooterConfig.FRONT_SERVO_FLOWER_POS : ShooterConfig.FRONT_SERVO_INIT_POS;
+            double frontPos = frontServoDown ? ShooterConfig.FRONT_SERVO_FLOWER_POS : ShooterConfig.FRONT_SERVO_UP_POS;
             robot.frontServo.setPosition(frontPos);
 
             // Sync intakeHelper and flowerServo
+            boolean rt1Pressed = gamepad1.right_trigger > 0.5;
+            if (rt1Pressed && !prevG1RT) {
+                intakeHelperWallMode = !intakeHelperWallMode;
+            }
+            prevG1RT = rt1Pressed;
+
             double helperPos = ShooterConfig.INTAKE_HELPER_INIT_POS;
             double flowerPower = 0.0;
             if (isEjecting || currentIntakePower != 0.0) {
                 helperPos = ShooterConfig.INTAKE_HELPER_INTAKE_POS;
                 flowerPower = -1.0;
             }
-            if (gamepad1.right_trigger > 0.5) {
+            if (intakeHelperWallMode) {
                 helperPos = ShooterConfig.INTAKE_HELPER_WALL_POS;
             }
             robot.intakeHelper.setPosition(helperPos);
