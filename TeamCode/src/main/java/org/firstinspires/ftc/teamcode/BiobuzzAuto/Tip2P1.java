@@ -16,6 +16,7 @@ import com.pedropathing.geometry.Pose;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.PathChain;
+import com.pedropathing.util.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -45,15 +46,15 @@ public class Tip2P1 extends LinearOpMode {
     private DistanceSensor rangeSensor;
 
     private final double shooter_Vel = 1145.0;
-    private final double shooter_Vel_2 = 1162.0;
+    private final double shooter_Vel_2 = 1155.0;
 
     public static double startX = 54.8604;
     public static double startY = 8.6331;
     public static double startRotation = 90;
 
     public static double path0X = 20.0;
-    public static double path1X = 13;
-    public static double path1Y = 49.9;
+    public static double path1X = 14;
+    public static double path1Y = 52;
     public static double path1Rotation = 180;
 
     public static double point2Control1X = 31.4384;
@@ -72,12 +73,12 @@ public class Tip2P1 extends LinearOpMode {
     public static double point4Y = 120;
     public static double point4Rotation = 100;
 
-    public static double path45X = 45;
-    public static double path45Y = 125.0;
+    public static double path45X = 44;
+    public static double path45Y = 123.0;
     public static double path45Rotation = 90.0;
 
-    public static double point5X = 45;
-    public static double point5Y = 131.5;
+    public static double point5X = 44;
+    public static double point5Y = 131;
     public static double point5Rotation = 90;
 
     public static double point6X = 33.5318;
@@ -167,6 +168,23 @@ public class Tip2P1 extends LinearOpMode {
                 .build();
     }
 
+    public Command flowerOscillateWait(long durationMs) {
+        Timer timer = new Timer();
+        return Command.build()
+                .setStart(() -> {
+                    timer.resetTimer();
+                    frontServo.setPosition(0.29);
+                })
+                .setExecute(() -> {
+                    double elapsed = timer.getElapsedTimeSeconds();
+                    double cycle = (elapsed * 6.0) % 2.0;
+                    double pos = (cycle < 1.0) ? 0.29 : 0.24;
+                    frontServo.setPosition(pos);
+                })
+                .setDone(() -> timer.getElapsedTimeSeconds() >= (durationMs / 1000.0))
+                .setEnd(endCondition -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS));
+    }
+
     public Command combinedShootLogic(double targetVel) {
         return sequential(
                 waitUntil(() -> Math.abs(shooter.getVelocity() - targetVel) < ShooterConfig.TPS_TOL),
@@ -204,10 +222,10 @@ public class Tip2P1 extends LinearOpMode {
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
                         instant(() -> flowerServo.setPower(-1.0))
                 ),
+                follow(follower, path1Chain, true).raceWith(waitMs(2000)), // timeout so it doesn't get stuck against the flower/wall
                 parallel(
-                        follow(follower, path1Chain, true).raceWith(waitMs(1000)), //head to flower for collection
+                        flowerOscillateWait(1000), // oscillation once it reaches the pose
                         instant(() -> follower.setMaxPower(0.5)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
@@ -215,14 +233,6 @@ public class Tip2P1 extends LinearOpMode {
                         instant(() -> shooter.setVelocity(800))
                 ),
                 instant(() -> follower.setMaxPower(1.0)),
-                parallel(
-                        waitMs(1000),
-                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
-                        instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
-                        instant(() -> flowerServo.setPower(-1.0)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS))
-                ),
                 instant(() -> {
                     intake.setPower(0);
                     sideServo.setPower(0);
@@ -243,21 +253,13 @@ public class Tip2P1 extends LinearOpMode {
                 ),
                 follow(follower, path4Chain, true), //  more weird movements
                 follow(follower, path45Chain, true), // intermediate point at y=125
+                follow(follower, path5Chain, true).raceWith(waitMs(2000)), // timeout so it doesn't get stuck against the flower/wall
                 parallel(
-                        follow(follower, path5Chain, true).raceWith(waitMs(1000)), // head to flower for collection
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
+                        flowerOscillateWait(1000), // oscillation once it reaches the pose
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
                         instant(() -> flowerServo.setPower(-1.0))
-                ),
-                parallel(
-                        waitMs(1000),
-                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
-                        instant(() -> sideServo.setPower(1.0)),
-                        instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
-                        instant(() -> flowerServo.setPower(-1.0)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS))
                 ),
                 instant(() -> {
                     intake.setPower(0);
@@ -290,6 +292,7 @@ public class Tip2P1 extends LinearOpMode {
     @Override
     public void runOpMode() {
         follower = Constants.createFollower(hardwareMap);
+        follower.startTeleopDrive(true);
         intake = hardwareMap.get(DcMotor.class, HardwareConfig.INTAKE_MOTOR);
         shooter = (DcMotorEx) hardwareMap.get(DcMotor.class, HardwareConfig.SHOOTER_MOTOR);
         feed = hardwareMap.get(CRServo.class, HardwareConfig.FEED_SERVO);

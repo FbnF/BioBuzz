@@ -1,6 +1,6 @@
-# Task List - Keep Flower Down During Transit in Tip2P1
+# Task List - Bring Tip1FlowerP1 Up to Date with Tip2P1 Flower & Path 0 Logic
 
 - [x] Create implementation plan
-- [x] Update Tip2P1.java (keep flower down during transit, raise only upon reaching shoot positions in combinedShootLogic)
+- [x] Update Tip1FlowerP1.java (Path 0, flowerOscillateWait with 0.1, path safety timeout, zero comments)
 - [x] Verify build with gradle build
 - [x] Create walkthrough artifact

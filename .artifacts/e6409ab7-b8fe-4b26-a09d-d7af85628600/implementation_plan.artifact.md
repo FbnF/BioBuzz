@@ -1,20 +1,26 @@
-# Implementation Plan - Keep Flower Down During Transit and Only Raise Upon Reaching Shoot Positions (Point 4 & Point 6) in Tip2P1
+# Implementation Plan - Bring Tip1FlowerP1 Up to Date with Tip2P1 Flower & Path 0 Logic
 
-Update `Tip2P1.java` (`2F28P1`) so that the flower (`frontServo`) remains down (`FRONT_SERVO_FLOWER_POS`) during all path transits, and is **only put up** once the robot actually reaches the shooting positions (Point 4 and Point 6) via `combinedShootLogic()`.
+Update `Tip1FlowerP1.java` (`Tip1FlowerP1`) to incorporate the exact flower intaking and Path 0 logic implemented in `Tip2P1.java`:
+1. **Path 0:** Add `path0X = 20.0` and `path0Chain` (`startPose` -> `path0Pose`), dropping the flower bar (`FRONT_SERVO_UP_POS` = `0.1`) and running intake during transit.
+2. **Path 1:** Update `path1Chain` (`path0Pose` -> `path1Pose`).
+3. **Flower Oscillation Wait:** Implement `flowerOscillateWait(1000)` (oscillating `frontServo` between `0.1` and `0.07`) at the flower intaking spot.
+4. **Code Style:** Zero comments.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **No Transit Raising:** The flower stays down during transit paths (such as `path2Chain` and `path6Chain`), preventing it from going up while driving.
-> - **Arrival Raising:** `frontServo` is raised to `FRONT_SERVO_UP_POS` (`0.1`) exclusively when arriving at the shooting positions (Point 4 and Point 6) inside `combinedShootLogic()`.
+> - **Path 0 Addition:** `Tip1FlowerP1` now uses Path 0 before Path 1.
+> - **Flower Bar Position:** Set to `0.1` (`FRONT_SERVO_UP_POS`) when intaking.
 > - **Code Style:** Zero comments.
 
 ## Proposed Changes
 
 ### BiobuzzAuto
 
-#### [MODIFY] [Tip2P1.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/Tip2P1.java)
-- Remove any premature `frontServo` up positioning during intaking waits or transits, ensuring `frontServo` stays at `FRONT_SERVO_FLOWER_POS` until `combinedShootLogic()` runs upon reaching the shoot pose.
+#### [MODIFY] [Tip1FlowerP1.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/Tip1FlowerP1.java)
+- Add `path0X` and `path0Pose`, update `buildPaths()` for `path0Chain` and `path1Chain`.
+- Add `flowerOscillateWait(long durationMs)` command.
+- Update `autoRoutine()` to execute Path 0 with intaking and `flowerOscillateWait(1000)` at Path 1.
 
 ## Verification Plan
 

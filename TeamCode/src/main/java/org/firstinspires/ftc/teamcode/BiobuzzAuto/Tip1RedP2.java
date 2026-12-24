@@ -59,17 +59,17 @@ public class Tip1RedP2 extends LinearOpMode {
 
     public static double point2X = 44.5065;
     public static double point2Y = 120.0519;
-    public static double point2Rotation = 73;
+    public static double point2Rotation = 90;
 
-    public static double point3X = 41.4;
+    public static double point3X = 46.5;
     public static double point3Y = 125.0;
-    public static double point3Rotation = 73;
+    public static double point3Rotation = 90;
 
     public static double point4X = 33.5318;
     public static double point4Y = 125.346;
     public static double point4Rotation = 304;
 
-    public static double parkPoseX = 16.884;
+    public static double parkPoseX = 15.884;
     public static double parkPoseY = 119.9909;
     public static double parkPoseRotation = 270;
 
@@ -192,7 +192,7 @@ public class Tip1RedP2 extends LinearOpMode {
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_UP_POS)),
                         instant(() -> flowerServo.setPower(-1.0))
                 ),
                 waitMs(4000),

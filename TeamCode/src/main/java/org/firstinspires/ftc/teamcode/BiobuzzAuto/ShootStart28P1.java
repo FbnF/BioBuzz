@@ -43,7 +43,7 @@ public class ShootStart28P1 extends LinearOpMode {
     private Servo blockServo;
     private DistanceSensor rangeSensor;
 
-    private final double shooter_Vel = 1145.0;
+    private final double shooter_Vel = 1140.0;
 
     public static double startPoseX = 56.0;
     public static double startPoseY = 9.7335;
@@ -53,7 +53,7 @@ public class ShootStart28P1 extends LinearOpMode {
     public static double path1Control1Y = 51.3308;
     public static double path1Control1Rotation = 0;
 
-    public static double parkPoseX = 20.1286;
+    public static double parkPoseX = 26.5;
     public static double parkPoseY = 105.7749;
     public static double parkPoseRotation = 290;
 
@@ -80,7 +80,7 @@ public class ShootStart28P1 extends LinearOpMode {
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
-                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS)),
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_UP_POS)),
                         instant(() -> flowerServo.setPower(-1.0))
                 ),
                 waitMs(4000),
