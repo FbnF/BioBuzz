@@ -74,7 +74,7 @@ public final class ShooterConfig {
             0.5, 1.2, 0.5, -0.2, 1.2, 0.5, 1.2
     };
     public static double[] FEED_POWER_GROUP_A = new double[] {
-            -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0
+            -0.9, -0.9, -0.9, -0.9, -0.9, -0.9, -0.9
     };
     public static double[] SIDE_POWER_GROUP_A = new double[] {
             1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0
@@ -94,7 +94,7 @@ public final class ShooterConfig {
             0.5, 1.2, -0.2, 1.2, -0.2, 1.2, 1.2
     };
     public static double[] FEED_POWER_GROUP_B = new double[] {
-            -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0
+            -0.9, -0.9, -0.9, -0.9, -0.9, -0.9, -0.9
     };
     public static double[] SIDE_POWER_GROUP_B = new double[] {
             1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0
