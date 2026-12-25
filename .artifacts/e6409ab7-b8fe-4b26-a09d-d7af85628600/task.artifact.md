@@ -1,6 +1,6 @@
-# Task List - Bring Tip1FlowerP1 Up to Date with Tip2P1 Flower & Path 0 Logic
+# Task List - Activate Intake/Flower on Path 4.5 & Set Final Shoot Feed Power to -0.9 in Tip2P1
 
 - [x] Create implementation plan
-- [x] Update Tip1FlowerP1.java (Path 0, flowerOscillateWait with 0.1, path safety timeout, zero comments)
-- [x] Verify build with gradle build
-- [x] Create walkthrough artifact
+- [/] Update Tip2P1.java (path45 intake/flower pre-activation, combinedShootLogic feedPower overload for final shoot)
+- [ ] Verify build with gradle build
+- [ ] Create walkthrough artifact

@@ -1,26 +1,23 @@
-# Implementation Plan - Bring Tip1FlowerP1 Up to Date with Tip2P1 Flower & Path 0 Logic
+# Implementation Plan - Activate Intake/Flower on Path 4.5 & Set Final Shoot Feed Power to -0.9 in Tip2P1
 
-Update `Tip1FlowerP1.java` (`Tip1FlowerP1`) to incorporate the exact flower intaking and Path 0 logic implemented in `Tip2P1.java`:
-1. **Path 0:** Add `path0X = 20.0` and `path0Chain` (`startPose` -> `path0Pose`), dropping the flower bar (`FRONT_SERVO_UP_POS` = `0.1`) and running intake during transit.
-2. **Path 1:** Update `path1Chain` (`path0Pose` -> `path1Pose`).
-3. **Flower Oscillation Wait:** Implement `flowerOscillateWait(1000)` (oscillating `frontServo` between `0.1` and `0.07`) at the flower intaking spot.
-4. **Code Style:** Zero comments.
+Update `Tip2P1.java` (`2F28P1`) with pre-activation on Path 4.5 and lower cam-jet feed power for the final shot:
+1. **Path 4.5 Activation:** Wrap `path45Chain` in a `parallel` block with `frontServo` set to `FRONT_SERVO_FLOWER_POS`, `intake`, `sideServo`, `intakeHelper`, and `flowerServo` running so everything is active before reaching Point 5.
+2. **Third & Final Shoot Feed Power:** Overload `combinedShootLogic(double targetVel, double feedPower)` and use `combinedShootLogic(shooter_Vel_2, -0.9)` for the third/final shot.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Path 0 Addition:** `Tip1FlowerP1` now uses Path 0 before Path 1.
-> - **Flower Bar Position:** Set to `0.1` (`FRONT_SERVO_UP_POS`) when intaking.
+> - **Path 4.5 Pre-activation:** Intake and flower drop are active during Path 4.5 transit.
+> - **Final Shoot Feed Power:** `-0.9` for the third/final shot.
 > - **Code Style:** Zero comments.
 
 ## Proposed Changes
 
 ### BiobuzzAuto
 
-#### [MODIFY] [Tip1FlowerP1.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/Tip1FlowerP1.java)
-- Add `path0X` and `path0Pose`, update `buildPaths()` for `path0Chain` and `path1Chain`.
-- Add `flowerOscillateWait(long durationMs)` command.
-- Update `autoRoutine()` to execute Path 0 with intaking and `flowerOscillateWait(1000)` at Path 1.
+#### [MODIFY] [Tip2P1.java](file:///C:/Users/mksla/OneDrive/Documents/Biobuzz/BioBuzz/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/BiobuzzAuto/Tip2P1.java)
+- Update `path45Chain` to run intake and drop flower in parallel.
+- Overload `combinedShootLogic` to accept feed power and use `-0.9` for the final shot.
 
 ## Verification Plan
 

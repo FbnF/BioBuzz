@@ -61,19 +61,19 @@ public class Tip1RedP2 extends LinearOpMode {
     public static double point2Y = 120.0519;
     public static double point2Rotation = 90;
 
-    public static double point3X = 46.5;
+    public static double point3X = 50;
     public static double point3Y = 125.0;
     public static double point3Rotation = 90;
 
     public static double point4X = 33.5318;
     public static double point4Y = 125.346;
-    public static double point4Rotation = 304;
+    public static double point4Rotation = 306;
 
     public static double parkPoseX = 15.884;
     public static double parkPoseY = 119.9909;
     public static double parkPoseRotation = 270;
 
-    public static double emPath1X = 57.9827;
+    public static double emPath1X = 63;
     public static double emPath1Y = 35.0;
     public static double emPath1Rotation = 270;
 
@@ -94,7 +94,7 @@ public class Tip1RedP2 extends LinearOpMode {
     public static double emPath5Rotation = 270;
 
     public static double emParkX = 14.6747;
-    public static double emParkY = 121.1721;
+    public static double emParkY = 119;
     public static double emParkRotation = 270;
 
     private boolean isEmAutoRoutine = false;
@@ -183,17 +183,17 @@ public class Tip1RedP2 extends LinearOpMode {
                 .build();
     }
 
-    public Command combinedShootLogic() {
+    public Command combinedShootLogic(double feedPower) {
         return sequential(
                 waitUntil(() -> Math.abs(shooter.getVelocity() - shooter_Vel) < ShooterConfig.TPS_TOL),
                 parallel(
-                        instant(() -> feed.setPower(ShooterConfig.FEED_DEFAULT)),
+                        instant(() -> feed.setPower(feedPower)),
                         instant(() -> blockServo.setPosition(0.38)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_UP_POS)),
-                        instant(() -> flowerServo.setPower(-1.0))
+                        instant(() -> flowerServo.setPower(0.0))
                 ),
                 waitMs(4000),
                 instant(() -> {
@@ -209,6 +209,10 @@ public class Tip1RedP2 extends LinearOpMode {
         );
     }
 
+    public Command combinedShootLogic() {
+        return combinedShootLogic(ShooterConfig.FEED_DEFAULT);
+    }
+
     public Command autoRoutine() {
         return sequential(
                 parallel(
@@ -216,7 +220,7 @@ public class Tip1RedP2 extends LinearOpMode {
                         instant(() -> shooter.setVelocity(shooter_Vel)),
                         instant(() -> blockServo.setPosition(0.26))
                 ),
-                combinedShootLogic(),
+                combinedShootLogic(), // first shoot (uses FEED_DEFAULT)
                 follow(follower, path1Chain, true),
                 parallel(
                         follow(follower, path2Chain, true),
@@ -256,7 +260,7 @@ public class Tip1RedP2 extends LinearOpMode {
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS))
                 ),
-                combinedShootLogic(),
+                combinedShootLogic(-0.9), // second shoot on normal path (uses -.9)
                 parallel(
                         follow(follower, path5Chain, true),
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS))
@@ -289,7 +293,7 @@ public class Tip1RedP2 extends LinearOpMode {
                         instant(() -> shooter.setVelocity(shooter_Vel)),
                         instant(() -> blockServo.setPosition(0.26))
                 ),
-                combinedShootLogic(),
+                combinedShootLogic(-0.9),
                 follow(follower, emPath4Chain, true),
                 follow(follower, emPath5Chain, true),
                 follow(follower, emParkChain, true),

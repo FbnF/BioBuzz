@@ -185,11 +185,11 @@ public class Tip2P1 extends LinearOpMode {
                 .setEnd(endCondition -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS));
     }
 
-    public Command combinedShootLogic(double targetVel) {
+    public Command combinedShootLogic(double targetVel, double feedPower) {
         return sequential(
                 waitUntil(() -> Math.abs(shooter.getVelocity() - targetVel) < ShooterConfig.TPS_TOL),
                 parallel(
-                        instant(() -> feed.setPower(ShooterConfig.FEED_DEFAULT)),
+                        instant(() -> feed.setPower(feedPower)),
                         instant(() -> blockServo.setPosition(0.38)),
                         instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
                         instant(() -> sideServo.setPower(1.0)),
@@ -208,6 +208,10 @@ public class Tip2P1 extends LinearOpMode {
                     frontServo.setPosition(ShooterConfig.FRONT_SERVO_INIT_POS);
                 })
         );
+    }
+
+    public Command combinedShootLogic(double targetVel) {
+        return combinedShootLogic(targetVel, ShooterConfig.FEED_DEFAULT);
     }
 
     public Command autoRoutine() {
@@ -252,7 +256,14 @@ public class Tip2P1 extends LinearOpMode {
                         instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS))
                 ),
                 follow(follower, path4Chain, true), //  more weird movements
-                follow(follower, path45Chain, true), // intermediate point at y=125
+                parallel(
+                        follow(follower, path45Chain, true), // intermediate point at y=125 with intake pre-activated
+                        instant(() -> frontServo.setPosition(ShooterConfig.FRONT_SERVO_FLOWER_POS)),
+                        instant(() -> intake.setPower(ShooterConfig.INTAKE_POWER)),
+                        instant(() -> sideServo.setPower(1.0)),
+                        instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS)),
+                        instant(() -> flowerServo.setPower(-1.0))
+                ),
                 follow(follower, path5Chain, true).raceWith(waitMs(2000)), // timeout so it doesn't get stuck against the flower/wall
                 parallel(
                         flowerOscillateWait(1000), // oscillation once it reaches the pose
@@ -274,7 +285,7 @@ public class Tip2P1 extends LinearOpMode {
                         instant(() -> sideServo.setPower(1.0)),
                         instant(() -> intakeHelper.setPosition(ShooterConfig.INTAKE_HELPER_INTAKE_POS))
                 ),
-                combinedShootLogic(shooter_Vel_2), //shoot collected
+                combinedShootLogic(shooter_Vel_2, -0.9), // third/final shoot with cam-jet speed at -.9
                 follow(follower, path7Chain, true),// park
                 instant(() -> {
                     feed.setPower(0);
